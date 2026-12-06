@@ -1,0 +1,8 @@
+/* Cartões · acabamento Borda em gradiente (grupo Luz). Só lê tokens; carregue depois do comum.css.
+   Contorno de 1,5 px da primária para a secundária (no destaque, da luz para a secundária). Não toca no texto.
+   No passar do mouse e no foco o degradê gira (--acab-ang); com movimento reduzido, fica parado. */
+[data-acab-cartao="borda-gradiente"] .cartao{border-color:transparent}
+[data-acab-cartao="borda-gradiente"] .cartao::after{inset:-1px;padding:1.5px;background:linear-gradient(var(--acab-ang),var(--primaria),var(--secundaria) 55%,var(--primaria));
+  -webkit-mask:linear-gradient(var(--texto) 0 0) content-box,linear-gradient(var(--texto) 0 0);-webkit-mask-composite:xor;mask:linear-gradient(var(--texto) 0 0) content-box exclude,linear-gradient(var(--texto) 0 0)}
+[data-acab-cartao="borda-gradiente"] .cartao--destaque::after{background:linear-gradient(var(--acab-ang),var(--acab-luz),var(--secundaria) 55%,var(--acab-luz))}
+[data-acab-cartao="borda-gradiente"] .cartao:is(:hover,:focus-within){--acab-ang:320deg}

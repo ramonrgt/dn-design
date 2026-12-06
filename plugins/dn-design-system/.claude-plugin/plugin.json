@@ -1,0 +1,18 @@
+{
+  "name": "dn-design-system",
+  "displayName": "DN Design System",
+  "version": "0.34.2",
+  "description": "Fábrica de design systems em camadas, para qualquer pessoa: cada um grava os seus design systems numa pasta pessoal (Documentos/dn-design-system), fora do plugin, e tem a sua vitrine no próprio Artifact (/ds-vitrine), com Sálvia, Grafite e Laca como exemplos; (cores, tipografia, medidas, botões, campos, cartões, avisos, navegação, ícones, movimento e regras): biblioteca-base com regras de UX, Nielsen e proporção áurea, peças com todos os estados (alerta, recado, diálogo, estados animados, abas, lista com busca, barra fixa no celular), 54 ícones Lucide de licença livre, tokens de movimento de interface, as 61 animações do Estúdio de Motion, agentes revisor e designer, a criação de design systems a partir de referências com proporção de cor (/ds-novo, ou pelo botão + Novo da vitrine: a pessoa sobe as imagens e os links, responde as perguntas e o Claude Code que vigia a vitrine cria, com os passos ao vivo), a troca de peças e camadas mantendo as cores, com versão e histórico (/ds-trocar, inclusive a mescla de dois ou mais estilos e o movimento da tela), papéis por peça (botão primário e secundário; campo padrão e de busca; cartão simples e de destaque; alerta e recado; abas e barra), cada um com qualquer estilo da biblioteca, trocados pela vitrine (Trocar e Gravar no DS), estilos novos na biblioteca (/ds-estilo, ou pela vitrine: aba Criar com imagem, link ou descrição, e aba Internet com o catálogo do Uiverse e do shadcn, MIT, convertido para só tokens com a origem e a licença gravadas na pasta pessoal), a proporção de cor com 2 a 6 faixas (/ds-proporcao), o botão “Levar para o Claude” da vitrine, que baixa o design system como plugin do Claude Code com os agentes construtor de tela, motion da tela e revisor (o mesmo pacote do /ds-exportar --plugin), e a exportação como skill autossuficiente para qualquer projeto, com receita de uso, exemplos de cada peça, pares de cor aceitos e o script que mede a tela (medir-tela.mjs).",
+  "author": {
+    "name": "Ramon"
+  },
+  "repository": "https://github.com/ramonrgt/dn-design",
+  "keywords": [
+    "design-system",
+    "ux",
+    "nielsen",
+    "tokens",
+    "componentes",
+    "motion"
+  ]
+}

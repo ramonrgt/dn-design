@@ -1,0 +1,11 @@
+/* Cartões · estilo De depoimento (estende: base). Só lê tokens: a cor continua a do design system e o canto vem da camada Forma.
+   Origem: DN Design System · Fatia 11 · licença do plugin
+   Balão de fala: um canto de baixo fica curto e uma aspa grande e clara (primária a 25%) entra no alto, à direita, só de enfeite.
+   O título vira a frase em destaque e a última etiqueta (.tag) é quem falou, com um ponto na primária antes do nome.
+   Estados: os da base (escolha com passar o mouse, escolhido, foco visível, desativado; carregando e vazio). */
+.cartao{position:relative;border-radius:var(--raio-cartao) var(--raio-cartao) var(--raio-cartao) var(--e1);padding-top:var(--e6)}
+.cartao::before{content:"\201C";position:absolute;right:var(--e4);top:var(--e1);font:900 calc(var(--t6) * 1.3)/1 var(--fonte-titulo);color:color-mix(in srgb,var(--primaria) 25%,transparent);pointer-events:none}
+.cartao h4{font-weight:600;font-style:italic;padding-right:var(--e6)}
+.cartao > .tag:last-child{display:inline-flex;align-items:center;gap:var(--e2);font-weight:600;color:var(--texto-2)}
+.cartao > .tag:last-child::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--primaria-suave);box-shadow:inset 0 0 0 5px var(--superficie),inset 0 0 0 12px var(--primaria);flex:none}
+.cartao--bloco::before,.cartao--destaque::before{color:color-mix(in srgb,currentColor 25%,transparent)}

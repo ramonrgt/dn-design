@@ -1,0 +1,12 @@
+/* Botões · estilo Só texto (estende: base). Só lê tokens: a cor continua a do design system.
+   O botão sem caixa: fundo e borda invisíveis, só a palavra, sublinhada. Serve ao primário (na cor de destaque) ou ao
+   secundário (na cor do texto); a área de toque continua a da base (altura e largura mínima), só não aparece.
+   Tipos e estados: os mesmos da base (passar o mouse engrossa o sublinhado, foco com anel, pressionado, carregando, desativado). */
+.btn{background:transparent;border-color:transparent;box-shadow:none;padding:0 var(--e2);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.btn--primario{background:transparent;color:var(--texto-primaria,var(--primaria-forte))}
+.btn--secundario,.btn--contorno,.btn--fantasma{background:transparent;color:var(--texto);border-color:transparent}
+.btn--perigo{background:transparent;color:var(--perigo)}
+.btn:hover,.btn.is-hover{background:transparent;text-decoration-thickness:3px}
+.btn:active,.btn.is-press{background:transparent;opacity:.75}
+.cartao--destaque .btn--primario{color:var(--sobre-primaria)}
+.btn[disabled],.btn[aria-disabled="true"]{background:transparent;border-color:transparent;text-decoration:none}

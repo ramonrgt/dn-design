@@ -1,0 +1,11 @@
+<!-- Cartões de escolha: a opção inteira é clicável; os da mesma pergunta num grid (mesma altura) -->
+<div role="radiogroup" aria-label="Plano" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--e4)">
+  <label class="cartao cartao--escolha"><input type="radio" name="plano" value="premium" checked><span class="rd"></span>
+    <h4>Premium</h4><p>Ração super premium</p><span class="etiqueta">Mais escolhido</span></label>
+  <label class="cartao cartao--escolha"><input type="radio" name="plano" value="essencial"><span class="rd"></span>
+    <h4>Essencial</h4><p>Ração premium</p></label>
+</div>
+<!-- Bloco na secundária (os 30%): resumo, painel, destaque de conteúdo -->
+<aside class="cartao cartao--bloco"><h4>Resumo</h4><div class="li">Premium · 10 kg<span class="r">R$ 179,90</span></div></aside>
+<!-- Faixa corrida (os 30%) no topo ou entre seções -->
+<div class="faixa"><i></i> Entrega grátis acima de R$ 150 <i></i> Cancele quando quiser</div>

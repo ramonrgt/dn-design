@@ -1,0 +1,15 @@
+/* Botões · estilo Sombra dura (estende: base). Só lê tokens: a cor continua a do design system e o canto vem da camada Forma.
+   Borda e sombra deslocada na cor do texto; ao passar o mouse sobe um pouco, ao apertar afunda. Fantasma e ícone ficam sem sombra.
+   Tipos e estados: os mesmos da base (6 tipos × normal, passar o mouse, foco, pressionado, carregando, desativado com o porquê). */
+.btn{font-weight:700}
+.btn--primario,.btn--secundario,.btn--contorno,.btn--perigo{border:2px solid var(--texto);box-shadow:3px 3px 0 var(--texto)}
+.btn--secundario{background:var(--superficie);color:var(--texto)}
+.btn--secundario:hover,.btn--secundario.is-hover{background:var(--superficie-2)}
+.btn--primario:hover,.btn--primario.is-hover,.btn--secundario:hover,.btn--secundario.is-hover,.btn--contorno:hover,.btn--contorno.is-hover,.btn--perigo:hover,.btn--perigo.is-hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--texto)}
+.btn:active,.btn.is-press{transform:translate(3px,3px);box-shadow:0 0 0 var(--texto);filter:none}
+.btn[disabled],.btn[aria-disabled="true"]{box-shadow:none;border-color:var(--borda);transform:none}
+.btn--fantasma[disabled],.btn--fantasma[aria-disabled="true"]{border-color:transparent}
+/* Foco por último: o anel aparece em qualquer estado (apertado e desativado também); a sombra dura só nos 4 tipos que a têm. */
+.btn:focus-visible,.btn.is-foco{box-shadow:0 0 0 2px var(--fundo),0 0 0 4px var(--primaria)}
+:is(.btn--primario,.btn--secundario,.btn--contorno,.btn--perigo):is(:focus-visible,.is-foco):not(:active,.is-press,[disabled],[aria-disabled="true"]){box-shadow:3px 3px 0 var(--texto),0 0 0 4px var(--fundo),0 0 0 6px var(--primaria)}
+@media (prefers-reduced-motion:reduce){.btn:hover,.btn.is-hover,.btn:active,.btn.is-press{transform:none}}

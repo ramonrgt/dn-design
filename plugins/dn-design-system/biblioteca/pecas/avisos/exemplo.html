@@ -1,0 +1,20 @@
+<!-- Alerta na página: ícone + o que houve + o que fazer (botão opcional) -->
+<div class="alerta alerta--aviso" role="status"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">…atencao…</svg>
+  <p><strong>Cartão vence em 12/26.</strong> Atualize para não pausar a assinatura.</p><button class="btn btn--contorno" type="button">Atualizar</button></div>
+<!-- Recado flutuante: uma pilha só, fixa no fim do <body> desde o carregamento (região viva); a tela põe e tira os recados dentro dela -->
+<div class="recados" role="status" aria-live="polite">
+  <div class="recado"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">…sucesso…</svg><span>Assinatura pausada até 05/01.</span>
+    <button class="recado__acao" type="button">Desfazer</button><button class="recado__fechar" type="button" aria-label="Fechar aviso"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">…fechar…</svg></button></div>
+</div>
+<!-- Diálogo de confirmação: abrir com document.getElementById('cancelar').showModal() -->
+<dialog class="dialogo" id="cancelar" aria-labelledby="cancelar-t" aria-describedby="cancelar-p">
+  <span class="dialogo__marca"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">…excluir…</svg></span>
+  <h2 id="cancelar-t">Cancelar a assinatura da Carla?</h2>
+  <p id="cancelar-p">As entregas param a partir de 10/12. O histórico fica guardado.</p>
+  <form method="dialog" class="dialogo__acoes"><button class="btn btn--contorno" value="manter" autofocus>Manter assinatura</button><button class="btn btn--perigo" value="cancelar">Cancelar assinatura</button></form>
+</dialog>
+<!-- Estados de uma área (no lugar do conteúdo) -->
+<div class="estado estado--carregando" role="status"><span class="estado__selo"><svg viewBox="0 0 24 24" aria-hidden="true">…carregando…</svg></span><h3>Carregando pedidos…</h3></div>
+<div class="estado estado--sucesso" role="status"><span class="estado__selo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h3>Assinatura feita</h3><p>A primeira entrega sai dia 10.</p></div>
+<div class="estado estado--vazio"><span class="estado__selo"><svg viewBox="0 0 24 24" aria-hidden="true">…caixa…</svg></span><h3>Nenhum pedido hoje</h3><button class="btn btn--secundario" type="button">Novo pedido</button></div>
+<div class="estado estado--erro" role="alert"><span class="estado__selo"><svg viewBox="0 0 24 24" aria-hidden="true">…atualizar…</svg></span><h3>Não carregou</h3><button class="btn btn--contorno" type="button">Tentar de novo</button></div>

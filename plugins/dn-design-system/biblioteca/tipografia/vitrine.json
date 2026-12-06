@@ -1,0 +1,5 @@
+{ "nome": "Vitrine", "descricao": "Archivo pesado e apertado nos títulos, Inter no texto, JetBrains Mono nos rótulos; escala pela proporção áurea, com degrau de vitrine de 68 px",
+  "fontes": "https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
+  "tokens": { "fonte-titulo": "\"Archivo\", \"Inter\", system-ui, sans-serif", "fonte-texto": "\"Inter\", system-ui, \"Segoe UI\", sans-serif", "fonte-mono": "\"JetBrains Mono\", ui-monospace, Consolas, monospace",
+    "t0": "11px", "t1": "12px", "t2": "14px", "t3": "16px", "t4": "20px", "t5": "26px", "t6": "42px", "t7": "68px",
+    "tracking-titulo": "-0.04em" } }

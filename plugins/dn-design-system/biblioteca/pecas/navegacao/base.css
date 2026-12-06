@@ -1,0 +1,94 @@
+/* Camada Navegação · forma base. Só lê tokens (cor, medida, forma e movimento).
+   Tipos: abas (.abas > .aba), lista com busca (.busca com .entrada de busca, .busca__conta, .lista > li > .lista__item),
+   barra fixa de ação no celular (.barra-acao com .barra-acao__resumo e o botão principal).
+   Abas: role="tablist", cada .aba é role="tab" com aria-selected e aria-controls; setas trocam de aba (script da tela). Até 5 abas;
+   a contagem (.conta) é opcional. Mais abas que a largura: a fileira rola de lado só dentro dela, nunca a página.
+   Estados da aba: :hover, :focus-visible, aria-selected="true", [disabled]. A linha da ativa cresce a partir do centro (--dur-media).
+   Teclado: setas trocam de aba, Home e End vão à primeira e à última; só a aba ativa tem tabindex="0".
+   Precisa de: Campos (.entrada da busca), Cartões (.av da lista) e Ícones; a exportação leva os três junto.
+   Lista com busca: o campo filtra enquanto digita; .busca__conta diz "3 de 12" (aria-live="polite"); o trecho achado vai em <mark>;
+   sem resultado, use o .estado--vazio da camada Avisos com "Limpar busca". Cada item é um link ou botão inteiro (alvo de toque).
+   Barra fixa de ação: só no celular, só com a ação principal da tela e o resumo dela (total, quantidade); fica colada embaixo e não
+   cobre conteúdo (sticky no fim do conteúdo). A partir de 768 px vira uma linha comum, alinhada à direita. */
+
+/* ----- Abas ----- */
+.abas{display:flex;gap:var(--e1);border-bottom:1px solid var(--borda);overflow-x:auto;scrollbar-width:none;max-width:100%}
+.abas::-webkit-scrollbar{display:none}
+.aba{position:relative;display:inline-flex;align-items:center;gap:var(--e2);height:var(--altura-peca);padding:0 var(--e4);background:none;border:0;
+  color:var(--texto-2);font:600 var(--t2)/1 var(--fonte-texto);cursor:pointer;white-space:nowrap;flex:none;border-radius:var(--raio-mini) var(--raio-mini) 0 0;
+  transition:color var(--dur-rapida) var(--curva-chega),background-color var(--dur-rapida) var(--curva-chega)}
+.aba::after{content:"";position:absolute;left:var(--e3);right:var(--e3);bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--primaria);
+  transform:scaleX(0);transition:transform var(--dur-media) var(--curva-chega)}
+.aba svg{width:var(--icone-p);height:var(--icone-p)}
+.aba:hover,.aba.is-hover{color:var(--texto);background:var(--superficie-2)}
+.aba[aria-selected="true"]{color:var(--texto)}
+.aba[aria-selected="true"]::after{transform:scaleX(1)}
+.aba:focus-visible,.aba.is-foco{outline:none;box-shadow:inset 0 0 0 2px var(--primaria)}
+.aba[disabled]{color:var(--texto-3);cursor:not-allowed;background:none}
+.aba .conta{font:600 var(--t0)/1 var(--fonte-texto);padding:3px 7px;border-radius:var(--raio-peca);background:var(--superficie-2);color:var(--texto-2)}
+.aba[aria-selected="true"] .conta{background:var(--secundaria);color:var(--sobre-secundaria)}
+
+/* ----- Lista com busca ----- */
+.busca{display:flex;flex-direction:column;gap:var(--e3);min-width:0}
+.busca .entrada>svg{width:var(--icone-p);height:var(--icone-p);color:var(--texto-2)}
+.busca input[type="search"]::-webkit-search-cancel-button{display:none}
+.busca__limpar{display:grid;place-items:center;width:28px;height:28px;flex:none;border:0;border-radius:50%;background:transparent;color:var(--texto-2);cursor:pointer}
+.busca__limpar svg{width:var(--icone-p);height:var(--icone-p)}
+.busca__limpar:hover{background:var(--superficie-2);color:var(--texto)}
+.busca__limpar:focus-visible{outline:2px solid var(--primaria);outline-offset:1px}
+.busca__conta{font:500 var(--t1)/1.3 var(--fonte-texto);color:var(--texto-2);margin:0}
+.lista{list-style:none;margin:0;padding:0;border:1px solid var(--borda);border-radius:min(var(--raio-cartao),16px);background:var(--superficie);overflow:hidden}
+.lista>li{border-bottom:1px solid var(--borda)}
+.lista>li:last-child{border-bottom:0}
+.lista__item{display:flex;align-items:center;gap:var(--e3);width:100%;min-height:var(--alvo-toque);padding:var(--e2) var(--e4);border:0;background:transparent;
+  color:var(--texto);text-align:left;text-decoration:none;font:400 var(--t2)/1.35 var(--fonte-texto);cursor:pointer;transition:background-color var(--dur-rapida) var(--curva-chega)}
+.lista__item>span{min-width:0}
+.lista__item strong{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lista__item small{display:block;color:var(--texto-2);font-size:var(--t1)}
+.lista__item>svg{margin-left:auto;width:var(--icone-p);height:var(--icone-p);flex:none;color:var(--texto-3)}
+.lista__item:hover,.lista__item.is-hover{background:var(--superficie-2)}
+.lista__item:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--primaria)}
+.lista mark{background:var(--primaria-suave);color:inherit;border-radius:3px;padding:0 1px}
+
+/* ----- Barra fixa de ação (celular) ----- */
+.barra-acao{position:sticky;bottom:0;z-index:10;display:flex;align-items:center;gap:var(--e4);
+  padding:var(--e3) var(--e4) calc(var(--e3) + env(safe-area-inset-bottom,0px));background:var(--fundo);border-top:1px solid var(--borda);
+  box-shadow:0 -8px 24px color-mix(in srgb,var(--texto) 10%,transparent)}
+.barra-acao__resumo{display:flex;flex-direction:column;gap:2px;font:500 var(--t1)/1.2 var(--fonte-texto);color:var(--texto-2);white-space:nowrap}
+.barra-acao__resumo strong{font:800 var(--t4)/1 var(--fonte-titulo);color:var(--texto);letter-spacing:-.02em}
+.barra-acao .btn{flex:1}
+@media (min-width:768px){
+  .barra-acao{position:static;justify-content:flex-end;padding:0;border:0;box-shadow:none;background:none}
+  .barra-acao .btn{flex:none}}
+
+/* ----- Caminho, paginação e passos (Fatia 11D) -----
+   Caminho (onde estou): <nav aria-label="Caminho"><ol class="caminho"><li><a href>Início</a></li>…<li><span aria-current="page">#4821</span></li></ol></nav>.
+   Paginação (listas longas): <nav aria-label="Páginas"><ul class="paginacao"><li><a href aria-label="Página anterior">‹</a></li><li><a href aria-current="page">2</a></li>…</ul></nav>;
+   a seta sem destino leva aria-disabled="true". Passos (tarefa em etapas): <ol class="passos"><li class="passos__feito">Carrinho</li>
+   <li aria-current="step">Entrega</li><li>Pagamento</li></ol>; o número vem sozinho, o feito ganha o tique. */
+.caminho{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--e2);margin:0;padding:0;list-style:none;font:600 var(--t1)/1.3 var(--fonte-texto);color:var(--texto-2)}
+.caminho li{display:flex;align-items:center;gap:var(--e2);min-width:0}
+.caminho li+li::before{content:"›";color:var(--texto-3)}
+.caminho a{display:inline-flex;align-items:center;min-height:var(--alvo-toque);color:var(--texto-primaria,var(--primaria));text-decoration:underline;text-underline-offset:3px;border-radius:var(--raio-mini);transition:color var(--dur-rapida) var(--curva-chega)}
+.caminho a:hover{color:var(--texto)}
+.caminho a:focus-visible{outline:2px solid var(--primaria);outline-offset:2px}
+.caminho [aria-current]{color:var(--texto)}
+.paginacao{display:flex;flex-wrap:wrap;gap:var(--e1);margin:0;padding:0;list-style:none}
+.paginacao a{display:grid;place-items:center;box-sizing:border-box;min-width:var(--alvo-toque);min-height:var(--alvo-toque);padding:0 var(--e2);border:1px solid var(--borda);border-radius:var(--raio-peca);
+  background:var(--superficie);color:var(--texto);font:600 var(--t2)/1 var(--fonte-texto);text-decoration:none;
+  transition:background-color var(--dur-rapida) var(--curva-chega),border-color var(--dur-rapida) var(--curva-chega)}
+.paginacao a:hover{background:var(--superficie-2);border-color:var(--borda-forte)}
+.paginacao a:focus-visible{outline:2px solid var(--primaria);outline-offset:2px}
+.paginacao a[aria-current]{background:var(--primaria);border-color:var(--primaria);color:var(--sobre-primaria)}
+.paginacao a[aria-disabled="true"]{color:var(--texto-3);background:transparent;pointer-events:none}
+.passos{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e2) var(--e4);margin:0;padding:0;list-style:none;counter-reset:passo;font:600 var(--t1)/1.3 var(--fonte-texto);color:var(--texto-2)}
+.passos li{display:flex;align-items:center;gap:var(--e2);counter-increment:passo}
+.passos li::before{content:counter(passo);display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--superficie-2);color:var(--texto-2);font:700 var(--t0)/1 var(--fonte-texto)}
+.passos .passos__feito::before{content:"✓";background:var(--primaria);color:var(--sobre-primaria)}
+.passos [aria-current]{color:var(--texto)}
+.passos [aria-current]::before{background:var(--texto);color:var(--fundo)}
+
+/* Celular: a aba cresce até o alvo de toque; o "Limpar busca" fica com o desenho de 28 px e a área de toque cresce por ::before (regra 10). */
+@media (max-width:767px){.aba{height:var(--alvo-toque)}
+  .busca__limpar{position:relative}.busca__limpar::before{content:"";position:absolute;inset:calc((28px - var(--alvo-toque)) / 2)}}
+@media (prefers-reduced-motion:reduce){.aba,.aba::after,.lista__item,.caminho a,.paginacao a{transition:none}}

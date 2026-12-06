@@ -1,0 +1,5 @@
+/* Cartões · acabamento Relevo (grupo Material). Só lê tokens; carregue depois do comum.css.
+   Neumorfismo: o cartão simples tem a cor do fundo e sai dele com luz em cima à esquerda e sombra embaixo à direita.
+   A borda fica sempre: sem ela o contorno some (falha do contraste de não-texto, WCAG 1.4.11). Parado. */
+[data-acab-cartao="relevo"] .cartao:not(.cartao--bloco):not(.cartao--destaque){background-color:var(--fundo)}
+[data-acab-cartao="relevo"] .cartao{border-color:var(--borda);box-shadow:-6px -6px 14px color-mix(in srgb,var(--acab-luz) 10%,transparent),6px 6px 16px color-mix(in srgb,var(--acab-sombra) 26%,transparent)}

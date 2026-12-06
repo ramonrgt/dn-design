@@ -1,0 +1,54 @@
+/* Camada Cartões · forma base. Só lê tokens.
+   Tipos: informação, indicador (.kpi), ação (.acoes), lista (.li), vazio (.cartao--vazio), carregando (.esq = esqueleto),
+   bloco na cor secundária (.cartao--bloco, os 30%), destaque na primária (.cartao--destaque, parte dos 10%),
+   faixa corrida (.faixa, os 30%) e etiqueta com ponto (.etiqueta; .etiqueta--bloco na secundária).
+   Escolha: <label class="cartao cartao--escolha"> com rádio escondido + .rd (opção grande: plano, tamanho, entrega).
+   Estado: .is-sel (selecionado). Cartões da mesma fileira têm a mesma altura: ponha-os num grid (o grid estica por padrão).
+   Contrato (Fatia 15): toda regra que pinta o fundo de um cartão declara --cartao-fundo com a mesma cor; o acabamento (acabamentos/) parte dela. */
+.cartao{border:1px solid var(--borda);border-radius:var(--raio-cartao);background:var(--superficie);color:var(--texto);padding:var(--e5);display:flex;flex-direction:column;gap:var(--e3);font:400 var(--t2)/1.5 var(--fonte-texto)}
+.cartao .tag{font-size:var(--t1);color:var(--texto-3)}
+.cartao h4{font:700 var(--t3)/1.25 var(--fonte-titulo);letter-spacing:-.01em}
+.cartao p:where(:not([class])){color:var(--texto-2)}
+.cartao .acoes{margin-top:auto;display:flex;gap:var(--e2);flex-wrap:wrap}
+.cartao.is-sel{border-color:var(--primaria);box-shadow:0 0 0 1px var(--primaria)}
+.kpi{font:800 var(--t6)/1 var(--fonte-titulo);letter-spacing:-.03em}
+.kpi small{font-size:var(--t3);color:var(--texto-2);font-weight:600;margin-left:2px}
+.delta{font-size:var(--t1);color:var(--sucesso);font-weight:600}
+.delta.cai{color:var(--perigo)}
+.av{width:32px;height:32px;border-radius:var(--raio-peca);background:var(--primaria-suave);color:var(--texto-primaria,var(--primaria-forte));display:grid;place-items:center;font-weight:700;font-size:var(--t0);flex:none}
+.li{display:flex;align-items:center;gap:var(--e3);padding:var(--e2) 0;border-bottom:1px solid var(--borda)}
+.li:last-child{border-bottom:0}
+.li .r{margin-left:auto;font-size:var(--t1);color:var(--texto-2)}
+.esq{background:var(--superficie-2);border-radius:var(--raio-mini);height:12px;animation:ds-pulsa 1.4s ease-in-out infinite}
+@keyframes ds-pulsa{50%{opacity:.55}}
+.cartao--vazio{align-items:center;justify-content:center;text-align:center;border-style:dashed}
+.cartao--vazio .ic{width:40px;height:40px;border-radius:50%;background:var(--superficie-2);display:grid;place-items:center;color:var(--texto-2)}
+/* Dentro do bloco e do destaque os tokens de texto, borda e estado viram a cor "sobre" do fundo: qualquer peça posta ali
+   (KPI com delta, lista, avatar, botão de contorno e secundário) herda uma cor que passa no par medido sobre-secundaria / secundaria
+   ou sobre-primaria / primaria, e não a cor de texto da página. O perigo fica com as cores próprias (--perigo e --sobre-perigo). */
+.cartao--bloco,.faixa,.etiqueta--bloco{--texto:var(--sobre-secundaria);--texto-2:var(--sobre-secundaria);--texto-3:var(--sobre-secundaria);--sucesso:var(--sobre-secundaria);--texto-primaria:var(--sobre-secundaria);--primaria-suave:color-mix(in srgb,var(--sobre-secundaria) 16%,transparent);--superficie:color-mix(in srgb,var(--sobre-secundaria) 10%,transparent);--superficie-2:color-mix(in srgb,var(--sobre-secundaria) 16%,transparent);--borda:color-mix(in srgb,var(--sobre-secundaria) 30%,transparent);--borda-forte:color-mix(in srgb,var(--sobre-secundaria) 55%,transparent)}
+.cartao--destaque{--texto:var(--sobre-primaria);--texto-2:var(--sobre-primaria);--texto-3:var(--sobre-primaria);--sucesso:var(--sobre-primaria);--texto-primaria:var(--sobre-primaria);--primaria-suave:color-mix(in srgb,var(--sobre-primaria) 16%,transparent);--superficie:color-mix(in srgb,var(--sobre-primaria) 10%,transparent);--superficie-2:color-mix(in srgb,var(--sobre-primaria) 16%,transparent);--borda:color-mix(in srgb,var(--sobre-primaria) 30%,transparent);--borda-forte:color-mix(in srgb,var(--sobre-primaria) 55%,transparent)}
+/* O texto de erro e o passar do mouse no secundário não podem sair da cor "sobre": dentro do bloco o erro é dito pelo texto, não pela cor. */
+:is(.cartao--bloco,.faixa,.etiqueta--bloco) .ajuda.erro{color:var(--sobre-secundaria);font-weight:600}
+.cartao--destaque .ajuda.erro{color:var(--sobre-primaria);font-weight:600}
+:is(.cartao--bloco,.cartao--destaque) .btn--secundario:is(:hover,.is-hover){background:color-mix(in srgb,currentColor 8%,transparent);box-shadow:inset 0 0 0 1px var(--borda-forte)}
+.cartao--bloco{background:var(--secundaria);--cartao-fundo:var(--secundaria);color:var(--sobre-secundaria);border-color:transparent}
+.cartao--destaque{background:var(--primaria);--cartao-fundo:var(--primaria);color:var(--sobre-primaria);border-color:transparent}
+.faixa{display:flex;align-items:center;flex-wrap:wrap;gap:var(--e2) var(--e4);background:var(--secundaria);color:var(--sobre-secundaria);padding:var(--e3) var(--e5);font:600 var(--t1)/1 var(--fonte-mono);letter-spacing:.12em;text-transform:uppercase}
+.faixa i{width:6px;height:6px;border-radius:50%;background:var(--primaria);flex:none}
+.etiqueta{display:inline-flex;align-items:center;gap:var(--e2);padding:var(--e1) var(--e3);border-radius:var(--raio-peca);background:var(--superficie);color:var(--texto);border:1px solid var(--borda);font:600 var(--t1)/1.4 var(--fonte-texto)}
+.etiqueta::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--primaria);flex:none}
+.etiqueta--bloco{background:var(--secundaria);color:var(--sobre-secundaria);border-color:transparent}
+@media (prefers-reduced-motion:reduce){.esq{animation:none}}
+/* Cartão de escolha: a opção inteira é um <label class="cartao cartao--escolha"> com um rádio de verdade escondido e o .rd visível
+   (o desenho do .rd está aqui também, para a peça funcionar sem campos.css); escolhido = borda na primária. Opções da mesma pergunta num grid. */
+.cartao--escolha{position:relative;cursor:pointer;transition:border-color var(--dur-rapida) var(--curva-chega),box-shadow var(--dur-rapida) var(--curva-chega)}
+.cartao--escolha input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.cartao--escolha .rd{width:18px;height:18px;border:1.5px solid var(--borda-forte);border-radius:50%;display:grid;place-items:center;background:var(--superficie);flex:none}
+.cartao--escolha:hover,.cartao--escolha.is-hover{border-color:var(--borda-forte)}
+.cartao--escolha:has(input:checked){border-color:var(--primaria);box-shadow:0 0 0 1px var(--primaria)}
+.cartao--escolha:has(input:checked) .rd{border-color:var(--primaria)}
+.cartao--escolha:has(input:checked) .rd::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--primaria)}
+.cartao--escolha:has(input:focus-visible){box-shadow:0 0 0 2px var(--fundo),0 0 0 4px var(--primaria)}
+.cartao--escolha:has(input:disabled){opacity:.45;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){.cartao--escolha{transition:none}}

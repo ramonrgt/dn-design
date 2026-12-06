@@ -1,0 +1,11 @@
+/* Cartões · estilo Profundidade (estende: base). Só lê tokens: a cor continua a do design system e o canto vem da camada Forma.
+   Origem: DN Design System · Fatia 11 · licença do plugin
+   Sem borda: o cartão se separa do fundo por três sombras em camadas (uma rente, uma média e uma longa tingida da primária),
+   como um objeto que flutua. As sombras saem da cor do texto e da primária, misturadas com transparência.
+   Estados: escolha com passar o mouse (sobe 2 px e a sombra cresce), escolhido (anel na primária), foco visível, desativado. */
+.cartao{border-color:transparent;box-shadow:0 1px 2px color-mix(in srgb,var(--texto) 6%,transparent),0 8px 16px color-mix(in srgb,var(--texto) 8%,transparent),0 24px 40px color-mix(in srgb,var(--primaria) 10%,transparent)}
+.cartao--vazio{border-color:var(--borda-forte);box-shadow:none}
+.cartao--escolha{transition:transform var(--dur-rapida) var(--curva-chega),box-shadow var(--dur-rapida) var(--curva-chega)}
+.cartao--escolha:hover,.cartao--escolha.is-hover{border-color:transparent;transform:translateY(-2px);box-shadow:0 2px 4px color-mix(in srgb,var(--texto) 8%,transparent),0 12px 24px color-mix(in srgb,var(--texto) 10%,transparent),0 32px 56px color-mix(in srgb,var(--primaria) 14%,transparent)}
+.cartao--escolha:has(input:checked){box-shadow:0 0 0 2px var(--primaria),0 8px 16px color-mix(in srgb,var(--texto) 8%,transparent)}
+@media (prefers-reduced-motion:reduce){.cartao--escolha:hover,.cartao--escolha.is-hover{transform:none}}

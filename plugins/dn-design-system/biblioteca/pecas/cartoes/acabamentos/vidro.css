@@ -1,0 +1,18 @@
+/* Cartões · acabamento Vidro (grupo Transparência). Só lê tokens; carregue depois do comum.css.
+   Translúcido (a cor do cartão a 55%, menos onde a paleta não deixa o texto em AA), desfoca e aviva o que passa por trás.
+   O que faz parecer vidro fica nas bordas, longe do texto, e vale em toda paleta: aro de luz em gradiente (forte no canto de cima,
+   some no meio, volta fraco no canto de baixo com um toque de sombra), filete claro no alto e na esquerda, brilho fino por dentro
+   das bordas e sombra em duas camadas (contato e distância). Sem desfoque no navegador, fica quase cheio; com transparência
+   reduzida, cheio (o aro fica). Custo: backdrop-filter, até uns 12 cartões translúcidos por tela no celular. */
+/* No vidro, o texto mais claro do cartão (texto-3) sobe um tom (texto-2): com isso o cartão pode ficar bem mais translúcido sem
+   o texto perder o AA (acabamentos.json, reforcaTexto; a conta da força usa o tom novo). */
+[data-acab-cartao="vidro"] .cartao{--texto-3:var(--texto-2);background-color:color-mix(in srgb,var(--acab-base) calc(100% - 45% * var(--acab-k)),transparent);border-color:color-mix(in srgb,var(--acab-luz) 14%,transparent);
+  -webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--acab-luz) 60%,transparent),inset 1px 0 0 color-mix(in srgb,var(--acab-luz) 22%,transparent),
+    inset 0 0 14px -4px color-mix(in srgb,var(--acab-luz) 38%,transparent),
+    0 1px 2px color-mix(in srgb,var(--acab-sombra) 12%,transparent),0 18px 40px -18px color-mix(in srgb,var(--acab-sombra) 50%,transparent)}
+[data-acab-cartao="vidro"] .cartao::after{padding:1.5px;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--acab-luz) 85%,transparent) 0%,color-mix(in srgb,var(--acab-luz) 20%,transparent) 30%,transparent 52%,color-mix(in srgb,var(--acab-sombra) 14%,transparent) 78%,color-mix(in srgb,var(--acab-luz) 40%,transparent) 100%);
+  -webkit-mask:linear-gradient(var(--texto) 0 0) content-box,linear-gradient(var(--texto) 0 0);-webkit-mask-composite:xor;mask:linear-gradient(var(--texto) 0 0) content-box exclude,linear-gradient(var(--texto) 0 0)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){[data-acab-cartao="vidro"] .cartao{background-color:color-mix(in srgb,var(--acab-base) 94%,transparent)}}
+@media (prefers-reduced-transparency:reduce){[data-acab-cartao="vidro"] .cartao{background-color:var(--acab-base)}}

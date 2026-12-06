@@ -1,0 +1,5 @@
+/* Cartões · acabamento Papel (grupo Material). Só lê tokens; carregue depois do comum.css.
+   Grão de papel (9%, estático) e a sombra curta de uma folha apoiada. Parado. */
+[data-acab-cartao="papel"] .cartao{background-color:var(--acab-base);border-color:color-mix(in srgb,var(--acab-sombra) 12%,transparent);
+  box-shadow:0 1px 0 color-mix(in srgb,var(--acab-sombra) 10%,transparent),0 4px 10px -5px color-mix(in srgb,var(--acab-sombra) 30%,transparent)}
+[data-acab-cartao="papel"] .cartao::after{background-color:var(--acab-sombra);-webkit-mask:var(--acab-ruido);mask:var(--acab-ruido);opacity:calc(.09 * var(--acab-k))}

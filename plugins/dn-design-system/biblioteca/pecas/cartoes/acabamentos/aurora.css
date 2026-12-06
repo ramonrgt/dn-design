@@ -1,0 +1,7 @@
+/* Cartões · acabamento Aurora (grupo Luz). Só lê tokens; carregue depois do comum.css.
+   Halo borrado da primária atrás do cartão e um brilho suave no alto (16%). Não toca no texto.
+   No passar do mouse e no foco o halo cresce (menos no escolhido e no foco do rádio: o anel do estado fica); com movimento reduzido, fica parado. */
+[data-acab-cartao="aurora"] .cartao{border-color:color-mix(in srgb,var(--primaria) 32%,transparent);
+  box-shadow:0 12px 40px -12px color-mix(in srgb,var(--primaria) 50%,transparent),0 0 0 1px color-mix(in srgb,var(--primaria) 12%,transparent)}
+[data-acab-cartao="aurora"] .cartao::after{background:radial-gradient(120% 70% at 50% -10%,color-mix(in srgb,var(--acab-cor) 16%,transparent),transparent 62%);opacity:var(--acab-k)}
+[data-acab-cartao="aurora"] .cartao:is(:hover,:focus-within):not(.is-sel,:has(input:checked,input:focus-visible)){box-shadow:0 16px 52px -10px color-mix(in srgb,var(--primaria) 62%,transparent),0 0 0 1px color-mix(in srgb,var(--primaria) 18%,transparent)}

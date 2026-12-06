@@ -1,0 +1,11 @@
+{
+  "descricao": "Texturas de relevo do DN Design System. Cada imagem é um relevo 3D modelado e renderizado no Blender (texturas.py), e passado para só luz e sombra (normalizar.py): branco translúcido onde o relevo clareia, preto translúcido onde escurece, nada onde é plano, com pico de contraste de 0,03. Entra por cima da cor do design system como imagem de fundo: é sempre tom sobre tom, muito discreta, sem cor nova. Serve para o fundo da página e para os cartões.",
+  "texturas": [
+    { "id": "carbono", "nome": "Fibra de carbono", "lado": 96, "arquivo": "carbono.png" },
+    { "id": "trama", "nome": "Trama fina", "lado": 104, "arquivo": "trama.png" },
+    { "id": "pontos", "nome": "Pontos em relevo", "lado": 120, "arquivo": "pontos.png" },
+    { "id": "furos", "nome": "Furinhos", "lado": 128, "arquivo": "furos.png" },
+    { "id": "diamante", "nome": "Diamante", "lado": 108, "arquivo": "diamante.png" },
+    { "id": "ondas", "nome": "Ondas", "lado": 180, "arquivo": "ondas.png" }
+  ]
+}

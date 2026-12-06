@@ -1,0 +1,4 @@
+{ "nome": "Estúdio",
+  "descricao": "Movimento de interface curto: 120 ms no retorno de clique, 200 ms em menu, aba e recado, 280 ms em diálogo; desacelera ao chegar, acelera e desacelera ao viajar. Saída com 2/3 da entrada.",
+  "tokens": { "dur-rapida": "120ms", "dur-media": "200ms", "dur-lenta": "280ms",
+    "curva-chega": "cubic-bezier(.2,.8,.2,1)", "curva-viaja": "cubic-bezier(.65,0,.35,1)" } }

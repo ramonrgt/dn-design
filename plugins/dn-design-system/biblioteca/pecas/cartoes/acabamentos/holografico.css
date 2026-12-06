@@ -1,0 +1,7 @@
+/* Cartões · acabamento Holográfico (grupo Cor). Só lê tokens; carregue depois do comum.css.
+   Véu iridescente das cores do sistema (primária, secundária, sucesso) a 20%, com um reflexo diagonal.
+   No passar do mouse e no foco as cores giram (--acab-ang); com movimento reduzido, o véu fica parado. */
+[data-acab-cartao="holografico"] .cartao{background-color:var(--acab-base);border-color:color-mix(in srgb,var(--acab-luz) 28%,transparent)}
+[data-acab-cartao="holografico"] .cartao::after{background:linear-gradient(115deg,transparent 30%,color-mix(in srgb,var(--acab-luz) 18%,transparent) 48%,transparent 62%),
+  conic-gradient(from var(--acab-ang) at 30% 25%,var(--primaria),var(--secundaria),var(--sucesso),var(--info,var(--secundaria)),var(--primaria));opacity:calc(.2 * var(--acab-k))}
+[data-acab-cartao="holografico"] .cartao:is(:hover,:focus-within){--acab-ang:320deg}

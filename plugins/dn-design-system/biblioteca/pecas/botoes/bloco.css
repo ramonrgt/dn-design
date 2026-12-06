@@ -1,0 +1,10 @@
+/* Botões · estilo Bloco (estende: base). Só lê tokens: a cor continua a do design system e o canto vem da camada Forma.
+   Mais alto, caixa alta espaçada na letra do título; a seta anda ao passar o mouse. Secundário vira contorno fino na cor do texto.
+   Tipos e estados: os mesmos da base (6 tipos × normal, passar o mouse, foco, pressionado, carregando, desativado com o porquê). */
+.btn{height:calc(var(--altura-peca) + var(--e2));padding:0 var(--e5);font:800 var(--t1)/1 var(--fonte-titulo);text-transform:uppercase;letter-spacing:.08em}
+.btn svg{transition:transform var(--dur-rapida) var(--curva-chega)}
+.btn:not([disabled],[aria-disabled="true"]):is(:hover,.is-hover) svg{transform:translateX(var(--e1))}
+.btn--icone{width:calc(var(--altura-peca) + var(--e2));padding:0}
+.btn--secundario{background:transparent;color:var(--texto);border-color:currentColor}
+.btn--secundario:hover,.btn--secundario.is-hover{background:var(--superficie-2)}
+@media (prefers-reduced-motion:reduce){.btn svg{transition:none}.btn:not([disabled],[aria-disabled="true"]):is(:hover,.is-hover) svg{transform:none}}

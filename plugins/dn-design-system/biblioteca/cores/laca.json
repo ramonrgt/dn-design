@@ -1,0 +1,42 @@
+{
+  "nome": "Laca",
+  "descricao": "Forte e luxuoso: Cherry Lacquer no fundo com texto claro, Milk Porcelain nos blocos, Cobalt Volt só no que se clica (cores exatas da referência)",
+  "nomesCores": {
+    "fundo": "Cherry Lacquer",
+    "secundaria": "Milk Porcelain",
+    "primaria": "Cobalt Volt"
+  },
+  "tema": "escuro",
+  "aceitos": [
+    {
+      "par": "primaria / fundo",
+      "motivo": "Cor exata da referência, decisão do Ramon (01/12): não alterar"
+    }
+  ],
+  "tokens": {
+    "fundo": "#A3172B",
+    "superficie": "#AE2236",
+    "superficie-2": "#B82D41",
+    "borda": "#C24A5B",
+    "borda-forte": "#D97F8A",
+    "texto": "#FFFFFF",
+    "texto-2": "#F6E3E0",
+    "texto-3": "#F8DEDC",
+    "primaria": "#1F47FF",
+    "primaria-forte": "#1636D6",
+    "texto-primaria": "#FFFFFF",
+    "primaria-suave": "rgba(31,71,255,.28)",
+    "sobre-primaria": "#FFFFFF",
+    "perigo": "#FFD3CA",
+    "sobre-perigo": "#5E0C19",
+    "perigo-fundo": "rgba(255,190,177,.16)",
+    "aviso": "#FFD66B", "sobre-aviso": "#0B0D12",
+    "aviso-fundo": "rgba(255,214,107,.14)",
+    "sucesso": "#A6EEC0", "sobre-sucesso": "#0B0D12",
+    "info": "#CFE3FF",
+    "info-fundo": "rgba(207,227,255,.14)",
+    "secundaria": "#F1ECE2",
+    "sobre-secundaria": "#A3172B",
+    "secundaria-suave": "rgba(241,236,226,.12)"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "padrao": "suave",
+  "momentos": [
+    { "id": "abrir", "nome": "Abrir uma tela", "texto": "A linha clicada sobe e a página abre por baixo.", "receita": "A linha escolhida sobe até o alto da lista (as outras somem) e o conteúdo novo entra subindo 40 px com opacidade." },
+    { "id": "trocar", "nome": "Trocar de página", "texto": "O conteúdo novo entra no lugar do antigo.", "receita": "O antigo sai com opacidade e o novo entra subindo 6 px; no marcado, os dois deslizam de lado na direção do item escolhido." },
+    { "id": "dialogo", "nome": "Abrir um diálogo", "texto": "A janela de confirmação aparece por cima.", "receita": "O véu escurece e a janela cresce de 96% para 100%; no marcado, ela nasce do botão que a abriu. Fecha com 2/3 do tempo e devolve o foco ao botão." },
+    { "id": "escolher", "nome": "Escolher um item", "texto": "A opção marcada ganha o destaque e o sinal de certo.", "receita": "O sinal de certo se desenha (traço) e o item acende de leve; no marcado, ele pulsa 3%." }
+  ],
+  "jeitos": [
+    { "id": "seco", "nome": "Seco", "texto": "Troca na hora, sem movimento.", "dur": "0ms", "curva": "linear" },
+    { "id": "suave", "nome": "Suave", "texto": "Leve, rápido, quase não se nota.", "dur": "220ms", "curva": "cubic-bezier(.2,.8,.2,1)" },
+    { "id": "marcado", "nome": "Marcado", "texto": "Mais longo, com um pequeno salto no fim.", "dur": "520ms", "curva": "cubic-bezier(.2,1.25,.35,1)" }
+  ]
+}

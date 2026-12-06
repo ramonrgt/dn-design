@@ -1,0 +1,13 @@
+/* Cartões · estilo De preço (estende: base). Só lê tokens: a cor continua a do design system e o canto vem da camada Forma.
+   Origem: DN Design System · Fatia 11 · licença do plugin
+   Para vender: o cartão fica na cor secundária (os pares sobre-secundaria / secundaria, já medidos), o número (.kpi) cresce (sem quebrar a unidade),
+   a lista ganha um tique na cor do texto e o botão ocupa a largura toda no pé. O botão primário continua na primária.
+   Estados: os da base (escolha com passar o mouse, escolhido, foco visível, desativado; carregando e vazio). */
+.cartao{background:var(--secundaria);--cartao-fundo:var(--secundaria);color:var(--sobre-secundaria);border-color:transparent;--texto:var(--sobre-secundaria);--texto-2:var(--sobre-secundaria);--texto-3:var(--sobre-secundaria);--sucesso:var(--sobre-secundaria);--texto-primaria:var(--sobre-secundaria);--superficie:color-mix(in srgb,var(--sobre-secundaria) 10%,transparent);--superficie-2:color-mix(in srgb,var(--sobre-secundaria) 16%,transparent);--borda:color-mix(in srgb,var(--sobre-secundaria) 30%,transparent);--borda-forte:color-mix(in srgb,var(--sobre-secundaria) 55%,transparent)}
+.cartao .kpi{font-size:calc(var(--t6) * 1.25);letter-spacing:-.04em;white-space:nowrap}
+.cartao ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--e1)}
+.cartao ul li::before{content:"✓";margin-right:var(--e2);color:currentColor;opacity:.8;font-weight:700}
+.cartao > .btn:last-child,.cartao .acoes .btn{flex:1;justify-content:center}
+.cartao > .btn:last-child{margin-top:auto;width:100%}
+.cartao--destaque{background:var(--primaria);--cartao-fundo:var(--primaria);color:var(--sobre-primaria);--texto:var(--sobre-primaria);--texto-2:var(--sobre-primaria);--texto-3:var(--sobre-primaria);--sucesso:var(--sobre-primaria);--texto-primaria:var(--sobre-primaria);--superficie:color-mix(in srgb,var(--sobre-primaria) 10%,transparent);--superficie-2:color-mix(in srgb,var(--sobre-primaria) 16%,transparent);--borda:color-mix(in srgb,var(--sobre-primaria) 30%,transparent);--borda-forte:color-mix(in srgb,var(--sobre-primaria) 55%,transparent)}
+.cartao--escolha:hover,.cartao--escolha.is-hover{box-shadow:inset 0 0 0 1px var(--borda-forte)}

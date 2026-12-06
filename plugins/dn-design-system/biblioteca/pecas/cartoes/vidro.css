@@ -1,0 +1,14 @@
+/* Cartões · estilo Vidro (estende: base). Só lê tokens: a cor continua a do design system e o canto vem da camada Forma.
+   Fundo translúcido da superfície (70%) com desfoque do que passa por trás, borda clara e um brilho fino no alto.
+   O texto fica sobre uma mistura de superficie e fundo, dois tons já medidos com o texto (AA). Sem desfoque no navegador, o fundo fica mais cheio.
+   Estados: os da base (escolha com passar o mouse, escolhido, foco visível, desativado; carregando e vazio). Bloco e destaque ficam cheios. */
+.cartao{background:color-mix(in srgb,var(--superficie) 70%,transparent);--cartao-fundo:var(--superficie);border-color:color-mix(in srgb,var(--borda) 70%,transparent);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--superficie) 90%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.cartao{background:color-mix(in srgb,var(--superficie) 92%,transparent)}}
+.cartao--bloco{background:var(--secundaria);--cartao-fundo:var(--secundaria)}
+.cartao--destaque{background:var(--primaria);--cartao-fundo:var(--primaria)}
+.cartao--bloco,.cartao--destaque{-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.cartao--escolha:hover,.cartao--escolha.is-hover{background:color-mix(in srgb,var(--superficie) 85%,transparent)}
+.cartao--escolha:has(input:checked){box-shadow:0 0 0 1px var(--primaria),inset 0 1px 0 color-mix(in srgb,var(--superficie) 90%,transparent)}
+/* foco por último: o escolhido com foco do teclado mostra o anel */
+.cartao--escolha:has(input:focus-visible){box-shadow:0 0 0 2px var(--fundo),0 0 0 4px var(--primaria)}

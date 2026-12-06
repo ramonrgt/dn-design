@@ -1,0 +1,47 @@
+/* Motion do site (DN Design System, Fatia 11H). Carregue depois das peças, junto do site.js.
+   Liga por estilo: <html data-motion-site="revelar quase">. Só tokens do design system; com movimento reduzido, tudo parado. */
+
+/* revelar ao rolar */
+[data-motion-site~="revelar"] [data-revelar]{opacity:0;transform:translateY(30px);transition:opacity 500ms cubic-bezier(.2,.8,.2,1),transform 500ms cubic-bezier(.2,.8,.2,1)}
+[data-motion-site~="revelar"] [data-revelar].is-visivel{opacity:1;transform:none}
+
+/* seção que prende, rolagem de lado, ângulo e camadas: uma cena presa dentro de uma seção alta */
+[data-prende],[data-lado],[data-angulo-secao],[data-camadas]{position:relative}
+[data-motion-site~="prende"] [data-prende]{height:calc(var(--passos,4) * 100vh)}
+[data-motion-site~="lado"] [data-lado]{height:300vh}
+[data-motion-site~="angulo"] [data-angulo-secao]{height:300vh}
+[data-motion-site~="camadas"] [data-camadas]{height:200vh}
+.motion-cena{position:sticky;top:0;height:100vh;overflow:hidden}
+[data-motion-site~="prende"] [data-passo]{opacity:0;transform:translateY(16px);transition:opacity 350ms,transform 350ms cubic-bezier(.2,.8,.2,1)}
+[data-motion-site~="prende"] [data-passo].is-ativo{opacity:1;transform:none}
+[data-motion-site~="lado"] [data-trilho]{display:flex;will-change:transform}
+[data-angulo],[data-camada]{will-change:transform}
+[data-angulo]{transform-style:preserve-3d}
+
+/* texto que se monta */
+[data-motion-site~="texto"] [data-texto-monta] .palavra{display:inline-block;opacity:.12;transform:translateY(14px);transition:opacity 220ms,transform 220ms cubic-bezier(.2,.8,.2,1)}
+[data-motion-site~="texto"] [data-texto-monta] .palavra.is-acesa{opacity:1;transform:none}
+
+/* reação ao ponteiro */
+[data-motion-site~="ponteiro"] [data-ponteiro]{position:relative;transition:transform 300ms cubic-bezier(.2,.8,.2,1)}
+[data-motion-site~="ponteiro"] [data-ponteiro]::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--px,50%) var(--py,50%),color-mix(in srgb,var(--superficie) 65%,transparent),transparent 45%);opacity:0;transition:opacity 220ms}
+[data-motion-site~="ponteiro"] [data-ponteiro]:hover::after{opacity:1}
+[data-motion-site~="ponteiro"] [data-atrai]{transition:transform 250ms cubic-bezier(.2,.8,.2,1)}
+
+/* quase parado: só o retorno do clique e o esmaecer da troca */
+[data-motion-site~="quase"] :is(button,a,.btn){transition:background-color 120ms,border-color 120ms,box-shadow 120ms,color 120ms}
+[data-motion-site~="quase"] [data-tela-nova]{animation:motion-esmaece 160ms ease-out both}
+@keyframes motion-esmaece{from{opacity:0}}
+
+/* a câmera: a caixa que cresce da origem até a área inteira */
+.motion-camera{position:absolute;z-index:5;overflow:hidden}
+
+/* movimento reduzido: tudo no lugar, sem seção alta, a fileira rola de lado com o dedo */
+@media (prefers-reduced-motion:reduce){
+  [data-motion-site] *{animation:none!important;transition:none!important}
+  [data-motion-site] [data-revelar],[data-motion-site] [data-passo],[data-motion-site] [data-texto-monta] .palavra{opacity:1!important;transform:none!important}
+  [data-motion-site] :is([data-prende],[data-lado],[data-angulo-secao],[data-camadas]){height:auto!important}
+  [data-motion-site] .motion-cena{position:static;height:auto}
+  [data-motion-site] [data-trilho]{overflow-x:auto;transform:none!important}
+  [data-motion-site] :is([data-angulo],[data-camada],[data-ponteiro],[data-atrai]){transform:none!important}
+}

@@ -1,0 +1,271 @@
+{
+  "sobre": "Acabamentos de cartão (Fatia 15): de que material o cartão parece feito. Eixo próprio, combina com qualquer estilo de cartão e vale para os três papéis (simples, bloco e destaque). O design system guarda acabamento: { cartao: ID }; sem o campo, ou liso, nenhum. Cada ID.css é carregado depois do comum.css e das peças.",
+  "sobre_texto": "sobTexto: o que fica por cima da cor do cartão no pior ponto sob o texto (hipóteses; camadas [cor, opacidade] com luz, sombra, cor = primária no simples e luz no bloco e destaque, ou um token; transparencia = quanto do que está atrás aparece). A força --acab-k de cada papel (0 a 1) é a maior que deixa todo texto do papel em AA (forcaDoAcabamento, base.mjs); o CSS multiplica por ela o que fica sob o texto.",
+  "padrao": "liso",
+  "grupos": [
+    {
+      "id": "luz",
+      "nome": "Luz"
+    },
+    {
+      "id": "transparencia",
+      "nome": "Transparência"
+    },
+    {
+      "id": "material",
+      "nome": "Material"
+    },
+    {
+      "id": "cor",
+      "nome": "Cor"
+    }
+  ],
+  "acabamentos": [
+    {
+      "id": "brilho",
+      "nome": "Brilho",
+      "grupo": "luz",
+      "descricao": "Verniz com reflexo; a luz passa no mouse.",
+      "movimento": "a faixa de luz atravessa no passar do mouse e no foco",
+      "sobTexto": [
+        {
+          "camadas": [
+            [
+              "luz",
+              0.16
+            ],
+            [
+              "luz",
+              0.14
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aurora",
+      "nome": "Aurora",
+      "grupo": "luz",
+      "descricao": "Halo da cor primária atrás do cartão.",
+      "movimento": "o halo cresce no passar do mouse e no foco",
+      "sobTexto": [
+        {
+          "camadas": [
+            [
+              "cor",
+              0.16
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "borda-gradiente",
+      "nome": "Borda em gradiente",
+      "grupo": "luz",
+      "descricao": "Contorno da primária para a secundária.",
+      "movimento": "o degradê do contorno gira no passar do mouse e no foco"
+    },
+    {
+      "id": "vidro",
+      "nome": "Vidro",
+      "grupo": "transparencia",
+      "descricao": "Translúcido, com aro de luz nas bordas e o que passa por trás desfocado.",
+      "custo": "desfoque (backdrop-filter): até uns 12 cartões translúcidos por tela no celular",
+      "reforcaTexto": {
+        "texto-3": "texto-2"
+      },
+      "sobTexto": [
+        {
+          "transparencia": 0.45
+        }
+      ]
+    },
+    {
+      "id": "vidro-fosco",
+      "nome": "Vidro fosco",
+      "grupo": "transparencia",
+      "descricao": "Mais desfoque, grão fino e véu da cor.",
+      "custo": "desfoque maior (backdrop-filter): até uns 12 cartões translúcidos por tela no celular",
+      "sobTexto": [
+        {
+          "transparencia": 0.18,
+          "camadas": [
+            [
+              "cor",
+              0.04
+            ],
+            [
+              "luz",
+              0.1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metal",
+      "nome": "Metal",
+      "grupo": "material",
+      "descricao": "Escovado, com faixa de reflexo.",
+      "movimento": "o reflexo anda no passar do mouse e no foco",
+      "sobTexto": [
+        {
+          "camadas": [
+            [
+              "luz",
+              0.14
+            ],
+            [
+              "luz",
+              0.16
+            ],
+            [
+              "luz",
+              0.05
+            ],
+            [
+              "luz",
+              0.03
+            ]
+          ]
+        },
+        {
+          "camadas": [
+            [
+              "luz",
+              0.14
+            ],
+            [
+              "sombra",
+              0.05
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fosco",
+      "nome": "Fosco",
+      "grupo": "material",
+      "descricao": "Cerâmica: sem brilho e sem sombra.",
+      "sobTexto": [
+        {
+          "camadas": [
+            [
+              "luz",
+              0.05
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "papel",
+      "nome": "Papel",
+      "grupo": "material",
+      "descricao": "Grão de papel e sombra curta.",
+      "sobTexto": [
+        {
+          "camadas": [
+            [
+              "sombra",
+              0.09
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "relevo",
+      "nome": "Relevo",
+      "grupo": "material",
+      "descricao": "Sai do fundo com luz e sombra."
+    },
+    {
+      "id": "argila",
+      "nome": "Argila",
+      "grupo": "material",
+      "descricao": "Inflado, macio, luz por dentro.",
+      "sobTexto": [
+        {
+          "camadas": [
+            [
+              "luz",
+              0.15
+            ]
+          ]
+        },
+        {
+          "camadas": [
+            [
+              "sombra",
+              0.08
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "granulado",
+      "nome": "Granulado",
+      "grupo": "cor",
+      "descricao": "Degradê da cor com grão.",
+      "sobTexto": [
+        {
+          "camadas": [
+            [
+              "cor",
+              0.3025
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holografico",
+      "nome": "Holográfico",
+      "grupo": "cor",
+      "descricao": "Véu iridescente das cores do sistema.",
+      "movimento": "as cores giram no passar do mouse e no foco",
+      "sobTexto": [
+        {
+          "camadas": [
+            [
+              "primaria",
+              0.2
+            ],
+            [
+              "luz",
+              0.036
+            ]
+          ]
+        },
+        {
+          "camadas": [
+            [
+              "secundaria",
+              0.2
+            ],
+            [
+              "luz",
+              0.036
+            ]
+          ]
+        },
+        {
+          "camadas": [
+            [
+              "sucesso",
+              0.2
+            ],
+            [
+              "luz",
+              0.036
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

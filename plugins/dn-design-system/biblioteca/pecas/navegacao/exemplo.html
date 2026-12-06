@@ -1,0 +1,21 @@
+<!-- Abas: o painel de cada aba tem role="tabpanel" e aria-labelledby; setas, Home e End trocam de aba -->
+<div class="abas" role="tablist" aria-label="Pedidos">
+  <button class="aba" role="tab" id="aba-hoje" aria-selected="true" aria-controls="painel-hoje">Hoje <span class="conta">12</span></button>
+  <button class="aba" role="tab" id="aba-semana" aria-selected="false" aria-controls="painel-semana" tabindex="-1">Semana</button>
+</div>
+<section id="painel-hoje" role="tabpanel" aria-labelledby="aba-hoje">…</section>
+<!-- Lista com busca -->
+<div class="busca">
+  <div class="entrada"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">…busca…</svg><input type="search" placeholder="Buscar cliente" aria-label="Buscar cliente">
+    <button class="busca__limpar" type="button" aria-label="Limpar busca"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">…fechar…</svg></button></div>
+  <p class="busca__conta" aria-live="polite">3 de 12 clientes</p>
+  <ul class="lista">
+    <li><a class="lista__item" href="cliente.html"><span class="av">CM</span><span><strong>Carla <mark>Mel</mark>o</strong><small>Premium · 10 kg</small></span><svg class="icone" viewBox="0 0 24 24" aria-hidden="true">…seguir…</svg></a></li>
+  </ul>
+</div>
+<!-- Barra fixa de ação: último filho do conteúdo da tela; só a ação principal e o resumo dela -->
+<div class="barra-acao"><span class="barra-acao__resumo">Total por mês<strong>R$ 179,90</strong></span><button class="btn btn--primario btn--principal" type="submit">Assinar</button></div>
+<!-- Caminho, paginação e passos (Fatia 11D) -->
+<nav aria-label="Caminho"><ol class="caminho"><li><a href="/">Início</a></li><li><a href="/pedidos">Pedidos</a></li><li><span aria-current="page">#4821</span></li></ol></nav>
+<nav aria-label="Páginas"><ul class="paginacao"><li><a href="?p=1" aria-label="Página anterior">‹</a></li><li><a href="?p=1">1</a></li><li><a href="?p=2" aria-current="page">2</a></li><li><a href="?p=3">3</a></li><li><a href="?p=3" aria-label="Próxima página">›</a></li></ul></nav>
+<ol class="passos" aria-label="Passos da compra"><li class="passos__feito">Carrinho</li><li aria-current="step">Entrega</li><li>Pagamento</li></ol>

@@ -1,0 +1,21 @@
+{
+ "nome": "Base",
+ "descricao": "Espaço em passos de 4 px; botão principal 168 px e mínimo 96 px; peça de 40 px e alvo de toque de 44 px; ícones de 16, 20 e 24 px com traço 2",
+ "tokens": {
+  "e1": "4px",
+  "e2": "8px",
+  "e3": "12px",
+  "e4": "16px",
+  "e5": "24px",
+  "e6": "32px",
+  "e7": "48px",
+  "altura-peca": "40px",
+  "botao-principal": "168px",
+  "botao-minimo": "96px",
+  "alvo-toque": "44px",
+  "icone-p": "16px",
+  "icone-m": "20px",
+  "icone-g": "24px",
+  "icone-traco": "2"
+ }
+}

@@ -1,0 +1,339 @@
+<!-- Páginas de amostra da vitrine (Fatia 10C): uma marca inventada (ORLA, garrafa Gota) para ver o design system aplicado
+     em telas reais. Quatro páginas, trocadas pelas abas do monitor: Produto (a principal, a da garrafa), Formulário,
+     Cartões e Patterns (antes Fundos e texturas). Só leem tokens e usam as peças do design system (.btn, .campo, .cartao, .alerta...):
+     troca o design system e tudo muda junto. Produto: garrafa modelada no Blender (vitrine/produto/garrafa.py),
+     recolorida pelas máscaras com os tokens. Textura: relevo do Blender (biblioteca/texturas), só luz e sombra
+     translúcidas por cima da cor do fundo (--txf-*) e dos cartões (--txc-*); as variáveis vêm dos atributos da raiz. -->
+<style>
+/* as imagens ficam na raiz da vitrine: a página de amostra e o retrato de cada design system na estante usam as mesmas */
+#raiz{--img-corpo:url(@PRODUTO@mascara-corpo.png);--img-tampa:url(@PRODUTO@mascara-tampa.png);--img-acento:url(@PRODUTO@mascara-acento.png);--img-luz:url(@PRODUTO@luz.png);--img-brilho:url(@PRODUTO@brilho.png)}
+.pgam{container-type:inline-size;background-color:var(--fundo);background-image:var(--txf-i,none);background-size:var(--txf-s,auto);color:var(--texto);font-family:var(--fonte-texto);overflow:hidden}
+.pgam[hidden]{display:none}
+.pgam h3{font:800 var(--t5)/1.1 var(--fonte-titulo);letter-spacing:-.03em;margin:0}
+.pgam h4{font:700 var(--t3)/1.25 var(--fonte-titulo);letter-spacing:-.01em;margin:0}
+.am-sub{color:var(--texto-2);margin:var(--e2) 0 0;max-width:65ch}
+.am-nav{display:flex;align-items:center;gap:var(--e3) var(--e5);padding:var(--e4) var(--e6)}
+.am-marca{display:flex;align-items:center;gap:var(--e2);font:900 var(--t3)/1 var(--fonte-titulo);letter-spacing:.18em}
+.am-marca i{width:18px;height:18px;border-radius:var(--raio-mini);background:var(--secundaria)}
+.am-links{display:flex;gap:var(--e5);margin-left:auto;font-size:var(--t1);color:var(--texto-2)}
+.am-nav .btn{height:32px;min-width:0;padding:0 var(--e4);font-size:var(--t1)}
+/* a garrafa: as partes são máscaras pintadas com os tokens */
+.gar{position:relative;display:block;aspect-ratio:2/3;flex:none}
+.gar .pc{position:absolute;inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.gar .corpo{background:var(--secundaria);-webkit-mask-image:var(--img-corpo);mask-image:var(--img-corpo)}
+.gar .tampa{background:color-mix(in srgb,var(--secundaria) 55%,#000);-webkit-mask-image:var(--img-tampa);mask-image:var(--img-tampa)}
+.gar .acento{background:var(--primaria);-webkit-mask-image:var(--img-acento);mask-image:var(--img-acento)}
+.gar .luz{background:var(--img-luz) 0 0/100% 100%;mix-blend-mode:multiply}
+.gar .brilho{background:var(--img-brilho) 0 0/100% 100%}
+
+/* 1 · Produto */
+.lp-heroi{position:relative;overflow:hidden;text-align:center;padding:var(--e5) var(--e6) 0;isolation:isolate}
+.lp-fantasma{position:absolute;left:50%;top:230px;transform:translateX(-50%);font:900 clamp(110px,22cqi,210px)/.8 var(--fonte-titulo);letter-spacing:-.05em;color:var(--texto);opacity:.035;z-index:-1;white-space:nowrap;pointer-events:none;user-select:none}
+.lp-novo{display:inline-block;background:var(--primaria);color:var(--sobre-primaria);font:700 var(--t1)/1 var(--fonte-texto);padding:5px 12px;border-radius:var(--raio-peca)}
+.lp h2{font:900 clamp(44px,9cqi,var(--t7,68px))/.95 var(--fonte-titulo);letter-spacing:var(--tracking-titulo,-.04em);margin:var(--e3) 0 var(--e2)}
+.lp-sub{font-size:var(--t4);color:var(--texto-2);font-weight:500}
+.lp-cta{display:flex;justify-content:center;align-items:center;gap:var(--e5);margin-top:var(--e5)}
+.lp-cta .btn{min-width:0;padding:0 var(--e5)}
+.lp-mais{font-size:var(--t2);font-weight:600;color:var(--texto)}
+.lp-notas{margin-top:var(--e3);font-size:var(--t1);color:var(--texto-3)}
+.lp-palco{position:relative;height:400px;margin-top:var(--e2)}
+.lp-aneis{position:absolute;inset:0;margin:auto;width:400px;height:400px;max-width:100%;top:-30px;border-radius:50%;border:1px solid color-mix(in srgb,var(--texto) 5%,transparent);box-shadow:0 0 0 56px transparent,0 0 0 57px color-mix(in srgb,var(--texto) 3%,transparent);z-index:-1}
+.lp-palco .gar{position:absolute;left:50%;top:-10px;transform:translateX(-50%);height:420px}
+.lp-et{position:absolute;display:flex;align-items:center;gap:var(--e2)}
+.lp-et .etiqueta:not(.etiqueta--bloco){background:color-mix(in srgb,var(--superficie) 85%,transparent);backdrop-filter:blur(6px)}
+.lp-et b{display:block;height:1px;width:48px;background:color-mix(in srgb,var(--texto) 35%,transparent)}
+.lp-et.e1{right:calc(50% + 52px);top:64px}.lp-et.e2{left:calc(50% + 60px);top:180px;flex-direction:row-reverse}.lp-et.e3{right:calc(50% + 62px);top:318px}
+.lp-cores{display:flex;justify-content:center;align-items:center;gap:var(--e2);padding:var(--e4) 0 var(--e5);font-size:var(--t1);color:var(--texto-2)}
+.lp-cores i{width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 1px color-mix(in srgb,var(--texto) 25%,transparent)}
+.lp-cores i.on{box-shadow:0 0 0 2px var(--fundo),0 0 0 4px var(--primaria)}
+.lp-cores span{margin-left:var(--e3)}
+.lp .faixa{justify-content:center}
+.lp-bento{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:auto auto;gap:var(--e4);padding:var(--e5) var(--e6) var(--e6)}
+.lp-bento .cartao:first-child{grid-row:span 2;justify-content:flex-end;min-height:220px;background-color:color-mix(in srgb,var(--superficie) 70%,var(--fundo))}
+.lp-bento .kpi{font-size:var(--t6)}
+/* Fatia 12B: três seções a mais, para o motion do site ter onde agir (na vitrine, página Motion do site, a .tela rola e os
+   estilos ligados agem). Fora dela ficam paradas e inteiras. Os atributos data-* são os de biblioteca/movimento/site. */
+.lp-prende{display:grid;grid-template-columns:1fr 1fr;gap:var(--e6);padding:var(--e4) var(--e6) var(--e6)}
+.lp-prende .fixo{position:sticky;top:var(--e5);align-self:start;height:360px;display:grid;place-items:center;border-radius:var(--raio-cartao);background:var(--superficie-2)}
+.lp-prende .fixo .gar{height:300px}
+.lp-passo{min-height:260px;display:flex;flex-direction:column;justify-content:center;gap:var(--e2)}
+.lp-passo span{font:600 var(--t0) var(--fonte-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--texto-2)}
+.lp-passo p{margin:0;color:var(--texto-2)}
+.lp-lado{padding:var(--e6) 0;overflow:hidden}
+.lp-lado h3{padding:0 var(--e6);margin-bottom:var(--e4)}
+.lp-trilho{--lp-cor:var(--secundaria);display:flex;gap:var(--e4);padding:var(--e2) var(--e6);overflow-x:auto;scrollbar-width:thin}
+.lp-trilho .cartao{flex:0 0 240px;height:300px;justify-content:flex-end}
+.lp-trilho .gar{height:170px;margin:0 auto auto}
+.lp-frase{margin:0 auto;padding:calc(var(--e6) * 2) var(--e6);max-width:16ch;text-align:center;font:800 clamp(30px,5cqi,58px)/1.05 var(--fonte-titulo);letter-spacing:-.035em}
+.lp-frase .palavra{display:inline-block}
+
+/* 2 · Formulário: grupos com título e campos com a largura do dado (regra 04: telefone e código 176 px, nome 280 px,
+   que é o max-width da peça .campo; só texto livre ocupa a coluna inteira). As larguras são da regra, não têm token. */
+.fm-passos{display:flex;gap:var(--e2);margin:0 0 0 auto;padding:0;list-style:none;flex-wrap:wrap}
+.fm-corpo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--e5);padding:var(--e4) var(--e6) var(--e6);align-items:start}
+.pgam .fm-form{gap:var(--e5)}
+.fm-grade{display:flex;flex-wrap:wrap;gap:var(--e4);align-items:flex-start}
+.fm-grade .campo{flex:0 1 auto}
+.fm-grade .campo--cod{max-width:176px}
+.fm-grade .campo--cheio{max-width:none;flex-basis:100%}
+.fm-grupo{display:flex;flex-direction:column;gap:var(--e3);min-width:0}
+.fm-lado{display:flex;flex-direction:column;gap:var(--e4);min-width:0}
+.fm-total{font-weight:800;font-size:var(--t4)}
+.fm-total .r{font-size:inherit;color:inherit}
+
+/* 3 · Cartões */
+.ct-corpo{padding:var(--e4) var(--e6) var(--e6);display:flex;flex-direction:column;gap:var(--e5)}
+.ct-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e4)}
+.ct-grade .dupla{grid-column:span 2}
+.ct-grade .larga{grid-column:1/-1}
+.ct-prod{flex-direction:row;align-items:center;gap:var(--e5)}
+.ct-prod .gar{height:150px}
+.ct-prod>div{display:flex;flex-direction:column;gap:var(--e2);min-width:0;align-items:flex-start}
+.ct-preco{display:flex;gap:var(--e3);align-items:center;flex-wrap:wrap}
+.ct-preco b{font-size:var(--t4)}
+.st{font-weight:700;white-space:nowrap}.li .st--ok{color:var(--sucesso)}.li .st--aviso{color:var(--aviso)}.li .st--erro{color:var(--perigo)}
+
+/* escolha de pattern (textura): uma fileira de botões (página Cartões) e a grade com amostra (página Patterns) */
+.txs{display:flex;align-items:center;gap:var(--e2);flex-wrap:wrap}
+.txs>span{font-size:var(--t1);font-weight:600;color:var(--texto-2);margin-right:var(--e1)}
+/* a fileira usa a peça .chip do design system (marcado = .on); aqui só o que o botão precisa por não ter rádio dentro */
+.txc{min-height:var(--alvo-toque,44px)}
+.txc:focus-visible{outline:none;box-shadow:0 0 0 2px var(--fundo),0 0 0 4px var(--primaria)}
+.txt:focus-visible{outline:2px solid var(--primaria);outline-offset:2px}
+.tx-corpo{padding:var(--e4) var(--e6) var(--e6);display:flex;flex-direction:column;gap:var(--e5)}
+.tx-bloco{display:flex;flex-direction:column;gap:var(--e3)}
+.tx-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:var(--e3)}
+.txt{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;border-radius:min(var(--raio-cartao),16px);overflow:hidden;border:1px solid var(--borda-forte);background:var(--superficie);color:var(--texto);transition:background-color var(--dur-rapida) var(--curva-chega),border-color var(--dur-rapida) var(--curva-chega)}
+.txt:hover{background:var(--superficie-2);border-color:var(--texto-2)}
+.txt i{display:block;height:120px;border-bottom:1px solid var(--borda)} /* altura fixa: é a janela da imagem da textura */
+.txt span{padding:0 var(--e3);font:600 var(--t1)/1.2 var(--fonte-texto);display:flex;min-height:var(--alvo-toque,44px);align-items:center}
+.txt[aria-checked="true"]{border-color:var(--primaria);box-shadow:0 0 0 1px var(--primaria)}
+.txt[aria-checked="true"]::after{content:"escolhida";position:absolute;top:var(--e2);right:var(--e2);padding:var(--e1) var(--e2);border-radius:var(--raio-peca);background:var(--primaria);color:var(--sobre-primaria);font:700 var(--t1)/1.3 var(--fonte-texto)}
+.tx-prova{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e4)}
+.tx-prova .btn{align-self:flex-start}
+/* Seus patterns: a área onde a pessoa põe as imagens dela (vão para os assets da vitrine e entram nas grades) */
+.pt-area{display:flex;flex-direction:column;gap:var(--e3)}
+.pt-solta{display:flex;align-items:center;gap:var(--e4);flex-wrap:wrap;padding:var(--e4);border:1px dashed var(--borda-forte);border-radius:min(var(--raio-cartao),16px);background:var(--superficie);color:var(--texto-2)}
+.pt-solta.sobre{border-color:var(--primaria);background:var(--superficie-2)}
+.pt-solta p{margin:0;flex:1 1 220px;font-size:var(--t2)}
+.pt-arq{position:relative;cursor:pointer}
+.pt-arq[aria-disabled="true"]{opacity:.6;cursor:progress}
+.pt-arq input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.pt-arq:focus-within{outline:none;box-shadow:0 0 0 2px var(--fundo),0 0 0 4px var(--primaria)}
+.pt-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--e3)}
+.pt-it{display:flex;align-items:center;gap:var(--e2);padding:var(--e1) var(--e1) var(--e1) var(--e2);border:1px solid var(--borda);border-radius:var(--raio-peca);background:var(--superficie);color:var(--texto)}
+.pt-it i{width:40px;height:40px;flex:none;border-radius:var(--raio-peca);background-color:var(--fundo);border:1px solid var(--borda)}
+.pt-it span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 var(--t1)/1.2 var(--fonte-texto)}
+.pt-tirar{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:var(--alvo-toque,44px);height:var(--alvo-toque,44px);display:grid;place-items:center;border-radius:var(--raio-peca);color:var(--texto-2)}
+.pt-tirar:hover{background:var(--superficie-2);color:var(--texto)}
+.pt-tirar:focus-visible{outline:2px solid var(--primaria);outline-offset:-2px}
+.pt-msg{margin:0;font-size:var(--t1);color:var(--texto-2);min-height:1.3em}
+
+@container (max-width:640px){
+ .am-nav{padding:var(--e3) var(--e4)}.am-links{display:none}.am-nav>.btn{margin-left:auto;height:var(--alvo-toque,44px)}
+ .lp-heroi{padding:var(--e4) var(--e4) 0}
+ .lp-sub{font-size:var(--t3)}
+ .lp-palco{height:auto;display:flex;flex-direction:column;align-items:center;gap:var(--e3);padding-bottom:var(--e2)}
+ .lp-palco .gar{position:relative;left:auto;top:auto;transform:none;height:320px}
+ .lp-aneis{width:340px;height:340px;top:-20px;bottom:auto}
+ .lp-et{position:static}.lp-et b{display:none}
+ .lp-ets{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--e2)}
+ .lp-bento{grid-template-columns:1fr;padding:var(--e4)}
+ .lp-bento .cartao:first-child{grid-row:auto;min-height:160px}
+ .lp-prende{grid-template-columns:minmax(0,1fr);gap:var(--e3);padding:var(--e3) var(--e4) var(--e5)}
+ .lp-prende .fixo{top:var(--e3);height:200px;z-index:1}.lp-prende .fixo .gar{height:170px}
+ .lp-passo{min-height:240px}
+ .lp-lado{padding:var(--e5) 0}.lp-lado h3{padding:0 var(--e4)}
+ .lp-trilho{padding:var(--e2) var(--e4)}.lp-trilho .cartao{flex-basis:200px;height:260px}.lp-trilho .gar{height:140px}
+ .lp-frase{padding:var(--e6) var(--e4)}
+ .fm-corpo,.ct-corpo,.tx-corpo{padding:var(--e3) var(--e4) var(--e5)}
+ .fm-corpo{grid-template-columns:minmax(0,1fr)}
+ .fm-passos{margin-left:0;flex-basis:100%}
+ .am-nav:has(.fm-passos){flex-wrap:wrap}
+ .ct-grade{grid-template-columns:minmax(0,1fr)}
+ .ct-grade .dupla{grid-column:auto}
+ .ct-prod{flex-direction:column;align-items:flex-start}
+ .tx-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .txt i{height:84px}
+ .tx-prova{grid-template-columns:minmax(0,1fr)}
+}
+@container (min-width:641px){.lp-ets{display:contents}}
+@media (prefers-reduced-motion:no-preference){.txc:active,.txt:active{transform:scale(.97)}}
+@media (prefers-reduced-motion:reduce){.txc,.txt{transition:none}}
+/* Fatia 11B: a proporção pinta a página. A vitrine põe no #mon-tela (data-pp) as cores de cada papel, tiradas da proporção:
+   --pp-faixa (faixas e cabeçalho), --pp-bloco (blocos e cartões), --pp-detalhe, cada uma com o texto que se lê em cima (-tx).
+   O fundo e o que se clica chegam pelos próprios tokens (--fundo, --primaria), trocados só aqui dentro. */
+[data-pp] .pgam .am-nav{background:var(--pp-faixa);color:var(--pp-faixa-tx);--texto:var(--pp-faixa-tx);--texto-2:color-mix(in srgb,var(--pp-faixa-tx) 78%,var(--pp-faixa))}
+[data-pp] .pgam .faixa{background:var(--pp-faixa);color:var(--pp-faixa-tx)}
+[data-pp] .pgam .faixa i,[data-pp] .pgam .am-marca i{background:var(--pp-detalhe)}
+[data-pp] .pgam .cartao:not(.cartao--destaque,.cartao--bloco){--superficie:var(--pp-bloco);--superficie-2:color-mix(in srgb,var(--pp-bloco) 88%,var(--pp-bloco-tx));--texto:var(--pp-bloco-tx);
+  --texto-2:color-mix(in srgb,var(--pp-bloco-tx) 78%,var(--pp-bloco));--texto-3:color-mix(in srgb,var(--pp-bloco-tx) 64%,var(--pp-bloco));--borda:color-mix(in srgb,var(--pp-bloco-tx) 16%,var(--pp-bloco));color:var(--texto);
+  --sucesso:color-mix(in srgb,var(--sucesso) 45%,var(--pp-bloco-tx));--aviso:color-mix(in srgb,var(--aviso) 45%,var(--pp-bloco-tx));--perigo:color-mix(in srgb,var(--perigo) 45%,var(--pp-bloco-tx))}
+[data-pp] .pgam .cartao--destaque{border:1px solid var(--borda)}
+/* Fatia 11D: o menu das páginas segue o tipo escolhido (data-menu no #mon-tela, posto pela vitrine). Só a cara do menu muda;
+   na amostra os itens não levam a lugar nenhum, e o botão Menu e a busca são desenho (aria-hidden). No estreito, topo e
+   laterais viram gaveta (botão Menu) e a barra embaixo vai para o pé da página, como no menus.css da biblioteca. */
+.am-abre,.am-busca{display:none;align-items:center;gap:var(--e2);min-height:32px;padding:0 var(--e3);border-radius:var(--raio-peca);background:color-mix(in srgb,currentColor 12%,transparent);font:600 var(--t1)/1 var(--fonte-texto);white-space:nowrap}
+.am-busca{justify-content:space-between;flex:0 1 260px;min-width:0;margin-left:auto;color:var(--texto-2)}
+.am-busca kbd{font:600 var(--t0) var(--fonte-mono);padding:2px 6px;border-radius:var(--raio-mini);background:color-mix(in srgb,currentColor 14%,transparent)}
+:is([data-menu^="gaveta"],[data-menu="cheia"],[data-menu="ilha"],[data-menu="paleta"]) .pgam .am-links{display:none}
+:is([data-menu^="gaveta"],[data-menu="cheia"],[data-menu="ilha"]) .pgam .am-abre{display:inline-flex}
+[data-menu="gaveta-e"] .pgam .am-abre{order:-1}
+[data-menu="gaveta-e"] .pgam .am-nav>.btn{margin-left:auto}
+:is([data-menu="gaveta-d"],[data-menu="cheia"]) .pgam .am-abre{margin-left:auto}
+[data-menu="paleta"] .pgam .am-busca{display:flex}
+[data-menu="ilha"] .pgam .am-nav{box-sizing:border-box;width:max-content;max-width:calc(100% - 2 * var(--e4));margin:var(--e3) auto;padding:var(--e2) var(--e2) var(--e2) var(--e4);border-radius:999px;
+  background:var(--pp-faixa,var(--secundaria));color:var(--pp-faixa-tx,var(--sobre-secundaria));--texto:var(--pp-faixa-tx,var(--sobre-secundaria));--texto-2:color-mix(in srgb,var(--texto) 78%,transparent)}
+[data-menu="ilha"] .pgam .am-nav:has(.fm-passos){border-radius:var(--raio-cartao);flex-wrap:wrap}
+[data-menu="abas"] .pgam .am-nav{flex-wrap:wrap;padding-bottom:0}
+[data-menu="abas"] .pgam .am-links{display:flex;order:9;flex:1 0 100%;margin:0;gap:0;overflow-x:auto;border-top:1px solid color-mix(in srgb,currentColor 14%,transparent)}
+[data-menu="abas"] .pgam .am-links span{padding:var(--e3) var(--e4);white-space:nowrap}
+[data-menu="abas"] .pgam .am-links span:first-child{color:var(--texto);box-shadow:inset 0 -3px 0 var(--primaria)}
+:is([data-menu="lateral"],[data-menu="recolhe"]) .pgam:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start}
+:is([data-menu="lateral"],[data-menu="recolhe"]) .pgam>*{grid-column:2;min-width:0}
+:is([data-menu="lateral"],[data-menu="recolhe"]) .pgam>.am-nav{grid-column:1;grid-row:1/span 9;align-self:stretch;flex-direction:column;align-items:stretch;gap:var(--e4);box-sizing:border-box;width:168px;padding:var(--e5) var(--e4);border-right:1px solid var(--borda)}
+:is([data-menu="lateral"],[data-menu="recolhe"]) .pgam .am-links{flex-direction:column;gap:var(--e3);margin:0}
+[data-menu="lateral"] .pgam .am-links span:first-child{color:var(--texto);box-shadow:inset 3px 0 0 var(--primaria);padding-left:var(--e3)}
+[data-menu="lateral"] .pgam .fm-passos{flex-direction:column;align-items:flex-start;margin:0}
+[data-menu="recolhe"] .pgam>.am-nav{width:64px;align-items:center;padding:var(--e5) var(--e2)}
+[data-menu="recolhe"] .pgam .am-marca{font-size:0;gap:0}
+[data-menu="recolhe"] .pgam .am-links span{font-size:0;width:24px;height:24px;border-radius:var(--raio-mini);background:color-mix(in srgb,currentColor 18%,transparent)}
+[data-menu="recolhe"] .pgam .am-links span:first-child{background:var(--primaria)}
+[data-menu="recolhe"] .pgam .am-nav>.btn,[data-menu="recolhe"] .pgam .fm-passos{display:none}
+[data-menu="baixo"] .pgam:not([hidden]):has(>.am-nav .am-links){display:flex;flex-direction:column}
+@container (max-width:640px){
+ :is([data-menu="topo"],[data-menu="lateral"],[data-menu="recolhe"]) .pgam .am-abre{display:inline-flex;order:-1}
+ :is([data-menu="lateral"],[data-menu="recolhe"]) .pgam>*{grid-column:1/-1}
+ :is([data-menu="lateral"],[data-menu="recolhe"]) .pgam>.am-nav{grid-column:1/-1;grid-row:auto;flex-direction:row;align-items:center;width:auto;padding:var(--e3) var(--e4);border-right:0}
+ :is([data-menu="lateral"],[data-menu="recolhe"]) .pgam .am-links{display:none}
+ [data-menu="recolhe"] .pgam .am-marca{font-size:var(--t3);gap:var(--e2)}
+ [data-menu="recolhe"] .pgam .am-nav>.btn{display:inline-flex}
+ :is([data-menu="lateral"],[data-menu="recolhe"]) .pgam .fm-passos{display:flex;flex-direction:row;margin-left:0}
+ [data-menu="baixo"] .pgam>.am-nav:has(.am-links){order:9;padding:var(--e2) var(--e3);border-top:1px solid var(--borda)}
+ [data-menu="baixo"] .pgam>.am-nav:has(.am-links) :is(.am-marca,.btn){display:none}
+ [data-menu="baixo"] .pgam .am-links{display:flex;flex:1;justify-content:space-around;margin:0;gap:var(--e2)}
+ [data-menu="baixo"] .pgam .am-links span{display:flex;flex-direction:column;align-items:center;gap:var(--e1);font-size:var(--t0)}
+ [data-menu="baixo"] .pgam .am-links span::before{content:"";width:18px;height:18px;border-radius:var(--raio-mini);background:color-mix(in srgb,currentColor 22%,transparent)}
+ [data-menu="baixo"] .pgam .am-links span:first-child{color:var(--texto)}
+ [data-menu="baixo"] .pgam .am-links span:first-child::before{background:var(--primaria)}
+ .am-abre,.am-busca{min-height:var(--alvo-toque,44px)}
+ [data-menu="paleta"] .pgam .am-busca{flex:0 0 auto}
+ [data-menu="paleta"] .pgam .am-busca kbd{display:none}
+}
+</style>
+
+<!-- 1 · Produto -->
+<div class="pgam lp" data-pag="produto">
+ <nav class="am-nav"><span class="am-marca"><i></i>ORLA</span><span class="am-abre" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</span><span class="am-busca" aria-hidden="true">Buscar ou ir para… <kbd>Ctrl K</kbd></span><span class="am-links"><span>Visão geral</span><span>Cores</span><span>Tamanhos</span><span>Ficha</span></span><button class="btn btn--primario" type="button">Comprar</button></nav>
+ <section class="lp-heroi">
+  <span class="lp-fantasma" aria-hidden="true">GOTA</span>
+  <span class="lp-novo">Novo</span>
+  <h2>ORLA Gota</h2>
+  <p class="lp-sub">Gelada por 24 h. Leve como água.</p>
+  <div class="lp-cta"><button class="btn btn--primario" type="button">Comprar agora</button><span class="lp-mais">Saiba mais ›</span></div>
+  <p class="lp-notas">★★★★★ 4,9 · 3.214 avaliações</p>
+  <div class="lp-palco">
+   <span class="lp-aneis" aria-hidden="true"></span>
+   <div class="gar" role="img" aria-label="Garrafa ORLA Gota"><i class="pc corpo"></i><i class="pc tampa"></i><i class="pc acento"></i><i class="pc luz"></i><i class="pc brilho"></i></div>
+   <div class="lp-ets">
+    <span class="lp-et e1"><span class="etiqueta">Tampa com trava</span><b></b></span>
+    <span class="lp-et e2"><span class="etiqueta">Aço de parede dupla</span><b></b></span>
+    <span class="lp-et e3"><span class="etiqueta etiqueta--bloco">Alça de silicone</span><b></b></span>
+   </div>
+  </div>
+  <div class="lp-cores"><i class="on" style="background:var(--secundaria)"></i><i style="background:var(--primaria)"></i><i style="background:var(--superficie-2)"></i><span>A partir de R$ 189</span></div>
+ </section>
+ <div class="faixa">24 h gelada<i></i>12 h quente<i></i>Sem BPA<i></i>Cabe no porta-copo<i></i>750 ml</div>
+ <section class="lp-bento">
+  <div class="cartao"><span class="tag">Feita para a rua</span><h3>Leve para qualquer lugar.</h3><p>Aço inox, alça macia e tampa que não vaza.</p></div>
+  <div class="cartao cartao--destaque"><div class="kpi">24 h</div><span class="tag">gelada de verdade</span></div>
+  <div class="cartao cartao--bloco"><div class="kpi">750<small>ml</small></div><span class="tag">cabe na mochila</span></div>
+ </section>
+ <section class="lp-prende" data-prende style="--passos:3">
+  <div class="fixo"><div class="gar" aria-hidden="true"><i class="pc corpo"></i><i class="pc tampa"></i><i class="pc acento"></i><i class="pc luz"></i><i class="pc brilho"></i></div></div>
+  <div>
+   <div class="lp-passo" data-passo><span>Passo 01</span><h3>Tampa com trava</h3><p>Gira um quarto e não abre na mochila.</p></div>
+   <div class="lp-passo" data-passo><span>Passo 02</span><h3>Aço de parede dupla</h3><p>Gelada por 24 h, quente por 12.</p></div>
+   <div class="lp-passo" data-passo><span>Passo 03</span><h3>Alça de silicone</h3><p>Macia na mão, firme no gancho.</p></div>
+  </div>
+ </section>
+ <section class="lp-lado" data-lado>
+  <h3>Uma cor para cada dia</h3>
+  <div class="lp-trilho" data-trilho data-fora-ok>
+   <div class="cartao"><div class="gar" aria-hidden="true"><i class="pc corpo"></i><i class="pc tampa"></i><i class="pc acento"></i><i class="pc luz"></i><i class="pc brilho"></i></div><h4>Mar</h4><span class="tag">R$ 189</span></div>
+   <div class="cartao"><div class="gar" aria-hidden="true" style="--secundaria:var(--texto)"><i class="pc corpo"></i><i class="pc tampa"></i><i class="pc acento"></i><i class="pc luz"></i><i class="pc brilho"></i></div><h4>Noite</h4><span class="tag">R$ 189</span></div>
+   <div class="cartao"><div class="gar" aria-hidden="true" style="--secundaria:var(--primaria)"><i class="pc corpo"></i><i class="pc tampa"></i><i class="pc acento"></i><i class="pc luz"></i><i class="pc brilho"></i></div><h4>Sol</h4><span class="tag">R$ 199</span></div>
+   <div class="cartao"><div class="gar" aria-hidden="true" style="--secundaria:color-mix(in srgb,var(--lp-cor) 60%,var(--fundo))"><i class="pc corpo"></i><i class="pc tampa"></i><i class="pc acento"></i><i class="pc luz"></i><i class="pc brilho"></i></div><h4>Mata</h4><span class="tag">R$ 189</span></div>
+   <div class="cartao"><div class="gar" aria-hidden="true" style="--secundaria:color-mix(in srgb,var(--primaria) 50%,var(--fundo))"><i class="pc corpo"></i><i class="pc tampa"></i><i class="pc acento"></i><i class="pc luz"></i><i class="pc brilho"></i></div><h4>Areia</h4><span class="tag">R$ 199</span></div>
+  </div>
+ </section>
+ <p class="lp-frase" data-texto-monta data-montado="1"><span class="so-leitor">Água gelada o dia inteiro, onde você estiver.</span><span class="palavra" aria-hidden="true">Água</span> <span class="palavra" aria-hidden="true">gelada</span> <span class="palavra" aria-hidden="true">o</span> <span class="palavra" aria-hidden="true">dia</span> <span class="palavra" aria-hidden="true">inteiro,</span> <span class="palavra" aria-hidden="true">onde</span> <span class="palavra" aria-hidden="true">você</span> <span class="palavra" aria-hidden="true">estiver.</span></p>
+</div>
+
+<!-- 2 · Formulário -->
+<div class="pgam fm" data-pag="formulario" hidden>
+ <nav class="am-nav"><span class="am-marca"><i></i>ORLA</span><span class="am-abre" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</span><span class="am-busca" aria-hidden="true">Buscar ou ir para… <kbd>Ctrl K</kbd></span><ol class="fm-passos" aria-label="Passos da compra"><li class="etiqueta etiqueta--bloco" aria-current="step">1 Entrega</li><li class="etiqueta">2 Pagamento</li><li class="etiqueta">3 Revisão</li></ol></nav>
+ <div class="fm-corpo">
+  <form class="cartao fm-form" onsubmit="return false">
+   <h3>Para onde vai a sua Gota?</h3>
+   <!-- autocomplete com o nome certo (regra 04); o ponto de referência não tem nome padrão e fica sem preenchimento automático -->
+   <div class="fm-grupo" role="group" aria-labelledby="am-g-contato"><h4 id="am-g-contato">Contato</h4>
+    <div class="fm-grade">
+     <div class="campo"><label for="am-nome">Nome completo</label><div class="entrada"><input id="am-nome" value="Marina Duarte" autocomplete="name"></div></div>
+     <div class="campo"><label for="am-email">E-mail</label><div class="entrada"><input id="am-email" type="email" value="marina.duarte" autocomplete="email" aria-invalid="true" aria-describedby="am-email-erro"></div><p class="ajuda erro" id="am-email-erro">Falta o @: escreva como nome@email.com.</p></div>
+     <div class="campo campo--cod"><label for="am-fone">Telefone</label><div class="entrada"><input id="am-fone" type="tel" inputmode="tel" placeholder="(00) 00000-0000" autocomplete="tel" aria-describedby="am-fone-ajuda"></div><p class="ajuda" id="am-fone-ajuda">Só para avisar da entrega.</p></div>
+    </div></div>
+   <div class="fm-grupo" role="group" aria-labelledby="am-g-endereco"><h4 id="am-g-endereco">Endereço</h4>
+    <div class="fm-grade">
+     <div class="campo campo--cod"><label for="am-cep">CEP</label><div class="entrada"><input id="am-cep" inputmode="numeric" placeholder="00000-000" autocomplete="postal-code"></div></div>
+     <div class="campo campo--cod"><label for="am-uf">Estado</label><div class="entrada"><select id="am-uf" autocomplete="address-level1"><option>São Paulo</option><option>Rio de Janeiro</option><option>Minas Gerais</option></select><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div></div>
+     <div class="campo campo--cheio"><label for="am-ponto">Ponto de referência (opcional)</label><div class="entrada"><input id="am-ponto" placeholder="Ex.: ao lado da padaria" autocomplete="off"></div></div>
+     <div class="campo campo--cheio"><label for="am-recado">Recado para a entrega (opcional)</label><div class="entrada area"><textarea id="am-recado" placeholder="Ex.: deixar na portaria"></textarea></div></div>
+    </div></div>
+   <label class="escolha"><input type="checkbox" checked><span class="cx"></span> Guardar este endereço para a próxima compra</label>
+   <div class="acoes"><button class="btn btn--fantasma" type="button">Voltar ao carrinho</button><button class="btn btn--primario" type="button">Ir ao pagamento</button></div>
+  </form>
+  <div class="fm-lado">
+   <div class="cartao"><h4>Resumo</h4>
+    <div><div class="li">ORLA Gota 750 ml<span class="r">R$ 189,00</span></div><div class="li">Alça extra<span class="r">R$ 29,00</span></div><div class="li">Frete<span class="r">Grátis</span></div><div class="li fm-total">Total<span class="r">R$ 218,00</span></div></div></div>
+   <div class="alerta alerta--sucesso" role="status"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><p><strong>Cupom aplicado.</strong> O frete saiu de graça.</p></div>
+   <div class="alerta alerta--aviso" role="status"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.5v.5"/></svg><p><strong>Faltam 2 no estoque.</strong> Feche o pedido hoje para garantir.</p></div>
+   <div class="alerta alerta--erro" role="status"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg><p><strong>E-mail incompleto.</strong> Corrija para ir ao pagamento.</p></div>
+  </div>
+ </div>
+</div>
+
+<!-- 3 · Cartões -->
+<div class="pgam ct" data-pag="cartoes" hidden>
+ <nav class="am-nav"><span class="am-marca"><i></i>ORLA</span><span class="am-abre" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</span><span class="am-busca" aria-hidden="true">Buscar ou ir para… <kbd>Ctrl K</kbd></span><span class="am-links"><span>Pedidos</span><span>Favoritos</span><span>Conta</span></span></nav>
+ <div class="ct-corpo">
+  <div><h3>Olá, Marina</h3><p class="am-sub">O que está acontecendo com os seus pedidos.</p></div>
+  <div data-txsel="cartao"></div>
+  <div class="ct-grade">
+   <div class="cartao"><span class="tag">Pedidos no ano</span><div class="kpi">12</div><span class="delta">3 a mais que em 2025</span></div>
+   <div class="cartao cartao--destaque"><span class="tag">Pontos</span><div class="kpi">1.840</div><span class="tag">valem R$ 92 em compras</span></div>
+   <div class="cartao cartao--bloco"><span class="tag">Próxima entrega</span><div class="kpi">12<small>jan</small></div><span class="tag">ORLA Gota 750 ml</span></div>
+   <div class="cartao ct-prod dupla"><div class="cartao__foto"><div class="gar" role="img" aria-label="Garrafa ORLA Gota"><i class="pc corpo"></i><i class="pc tampa"></i><i class="pc acento"></i><i class="pc luz"></i><i class="pc brilho"></i></div></div>
+    <div><span class="etiqueta etiqueta--bloco">Mais pedida</span><h4>ORLA Gota 750 ml</h4><p>Gelada por 24 h, com tampa que não vaza.</p><div class="ct-preco"><b>R$ 189</b><button class="btn btn--primario" type="button">Comprar de novo</button></div></div></div>
+   <div class="cartao"><h4>“Não vaza na mochila.”</h4><p>Uso todo dia no treino e ainda chega gelada à noite.</p><span class="tag">Caio, de Recife</span></div>
+   <div class="cartao larga"><h4>Últimos pedidos</h4>
+    <div><div class="li">#4821 · ORLA Gota 750 ml<span class="r st st--ok">Entregue</span></div><div class="li">#4790 · Alça extra<span class="r st st--aviso">A caminho</span></div><div class="li">#4712 · Tampa esportiva<span class="r st st--erro">Devolvido</span></div></div></div>
+  </div>
+ </div>
+</div>
+
+<!-- 4 · Patterns (fundos e texturas; a pessoa põe os dela em "Seus patterns") -->
+<div class="pgam tx" data-pag="texturas" hidden>
+ <nav class="am-nav"><span class="am-marca"><i></i>ORLA</span><span class="am-abre" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</span><span class="am-busca" aria-hidden="true">Buscar ou ir para… <kbd>Ctrl K</kbd></span></nav>
+ <div class="tx-corpo">
+  <div><h3>Patterns</h3><p class="am-sub">Os patterns da biblioteca são tom sobre tom: só relevo em cima da cor do design system, nunca uma cor nova. Os seus entram do jeito que você mandou. Escolha um para ver em todas as páginas de amostra. Para guardar, use o botão Usar na barra de mudanças.</p></div>
+  <div class="tx-bloco"><h4>Seus patterns</h4><div data-ptmeus></div></div>
+  <div class="tx-bloco"><h4>Fundo da página</h4><div data-txgrade="fundo"></div></div>
+  <div class="tx-bloco"><h4>Cartões</h4><div data-txgrade="cartao"></div></div>
+  <div class="tx-bloco"><h4>Como fica junto</h4>
+   <div class="tx-prova">
+    <div class="cartao"><span class="tag">Cartão simples</span><h4>Leve para qualquer lugar.</h4><p>Aço inox, alça macia e tampa que não vaza.</p><button class="btn btn--primario" type="button">Comprar agora</button></div>
+    <div class="cartao cartao--bloco"><span class="tag">Cartão em bloco</span><div class="kpi">750<small>ml</small></div><span class="tag">cabe na mochila</span></div>
+   </div></div>
+ </div>
+</div>

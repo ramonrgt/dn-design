@@ -1,0 +1,18 @@
+/* Avisos · estilo Faixa com borda (estende: base). Só lê tokens: a cor continua a do design system e o canto vem da camada Forma.
+   Origem: DN Design System · Fatia 11 · licença do plugin
+   O alerta é uma faixa na superfície com uma borda grossa à esquerda na cor do estado (sucesso, alerta, erro, informação);
+   o ícone leva a cor do estado e o texto fica na cor do texto, que já tem leitura medida sobre a superfície.
+   O recado ganha a mesma borda, na superfície. Diálogo e estados de uma área ficam como na base. */
+.alerta{background:var(--superficie);color:var(--texto);border:1px solid var(--borda);border-left:4px solid var(--texto-2);border-radius:min(var(--raio-cartao),10px)}
+.alerta--info{background:var(--superficie);color:var(--texto);border-color:var(--borda);border-left-color:var(--info,var(--texto-2))}
+.alerta--sucesso{background:var(--superficie);color:var(--texto);border-color:var(--borda);border-left-color:var(--sucesso)}
+.alerta--aviso{background:var(--superficie);color:var(--texto);border-color:var(--borda);border-left-color:var(--aviso)}
+.alerta--erro{background:var(--superficie);color:var(--texto);border-color:var(--borda);border-left-color:var(--perigo)}
+.alerta--info>svg{color:var(--info,var(--texto-2))}
+.alerta--sucesso>svg{color:var(--sucesso)}
+.alerta--aviso>svg{color:var(--aviso)}
+.alerta--erro>svg{color:var(--perigo)}
+.recado{background:var(--superficie);color:var(--texto);border:1px solid var(--borda);border-left:4px solid var(--primaria)}
+.recado>svg{color:var(--primaria)}
+.recado--erro{background:var(--superficie);color:var(--texto);border-left-color:var(--perigo)}
+.recado--erro>svg{color:var(--perigo)}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste do Movimento</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Caveat:wght@700&display=swap">
+<style>
+  :root { color-scheme: dark; --primaria: #B7F34A; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 20px 16px 40px; background: #0E1014; color: #ECEEF2; font: 15px/1.5 Inter, system-ui, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; display: grid; gap: 14px; }
+  h1 { margin: 0; font: 800 26px/1.1 "Inter Tight", Inter, sans-serif; }
+  #info { margin: 0; color: #9AA1AE; font: 500 13px "JetBrains Mono", monospace; min-height: 1.5em; }
+  #grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; }
+  #grade button { height: 36px; border: 1px solid #262B35; border-radius: 8px; background: #1C2028; color: #ECEEF2; font: 600 13px "JetBrains Mono", monospace; cursor: pointer; }
+  #grade button:hover { border-color: #646B79; }
+  #grade button[aria-current="true"] { background: var(--primaria); color: #0B0D12; border-color: var(--primaria); }
+  #grade button:focus-visible { outline: 2px solid var(--primaria); outline-offset: 2px; }
+  #tela { border: 1px solid #262B35; border-radius: 12px; overflow: hidden; }
+  label { font: 500 13px "JetBrains Mono", monospace; color: #9AA1AE; display: inline-flex; gap: 8px; align-items: center; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Movimento · vídeo</h1>
+  <p id="info"></p>
+  <div id="tela"></div>
+  <label>Cor de destaque <input type="color" id="cor" value="#B7F34A"></label>
+  <div id="grade" aria-label="Animações"></div>
+</main>
+<script src="animacoes.js"></script>
+<script>
+  const M = window.DS_MOTION, palco = M.montar(document.getElementById('tela'));
+  const grade = document.getElementById('grade'), info = document.getElementById('info'), cor = document.getElementById('cor');
+  grade.innerHTML = M.animacoes.map(d => `<button type="button" data-n="${d.numero}" title="${d.nome} · ${d.termo}" aria-current="false">${d.numero}</button>`).join('');
+  function tocar(n) {
+    palco.tocar(n, { loop: true, cor: cor.value });
+    const d = palco.atual;
+    info.textContent = `${String(d.numero).padStart(2, '0')} · ${d.nome} · ${d.termo} · ${d.grupo} · ${d.duracao.toFixed(1).replace('.', ',')} s`;
+    grade.querySelectorAll('button').forEach(b => b.setAttribute('aria-current', String(+b.dataset.n === d.numero)));
+  }
+  grade.addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (b) tocar(+b.dataset.n); });
+  cor.addEventListener('input', () => { document.documentElement.style.setProperty('--primaria', cor.value); palco.cor(cor.value); });
+  window.tocar = tocar;
+  tocar(1);
+</script>
+</body>
+</html>

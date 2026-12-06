@@ -1,0 +1,15 @@
+{
+  "padrao": "topo",
+  "menus": [
+    { "id": "topo", "nome": "No topo", "bom": "Sites com poucas páginas (até 6).", "celular": "Vira gaveta, porque os itens não cabem.", "movimento": "O destaque desliza entre os itens." },
+    { "id": "lateral", "nome": "Lateral fixa", "bom": "Sistemas de trabalho com muitas áreas.", "celular": "Vira gaveta à esquerda.", "movimento": "Quase nenhum: fica sempre ali." },
+    { "id": "recolhe", "nome": "Lateral que recolhe", "bom": "Sistemas com tabelas largas, que precisam de espaço.", "celular": "Vira gaveta à esquerda.", "movimento": "A barra estica e os nomes aparecem." },
+    { "id": "gaveta-e", "nome": "Gaveta à esquerda", "bom": "Sites de conteúdo e lojas no celular.", "celular": "Igual.", "movimento": "A gaveta entra pela esquerda e escurece o fundo." },
+    { "id": "gaveta-d", "nome": "Gaveta à direita", "bom": "Quando o botão de menu fica à direita, perto do polegar.", "celular": "Igual.", "movimento": "A gaveta entra pela direita." },
+    { "id": "baixo", "nome": "Barra embaixo", "bom": "Aplicativos no celular com 3 a 5 áreas.", "celular": "Igual; no computador vira menu no topo.", "movimento": "O ícone ativo sobe um pouco." },
+    { "id": "abas", "nome": "Abas", "bom": "Uma área com partes do mesmo assunto.", "celular": "As abas rolam de lado.", "movimento": "O traço desliza para a aba escolhida." },
+    { "id": "ilha", "nome": "Ilha", "bom": "Sites de vitrine e portfólio, com cara moderna.", "celular": "Igual, ocupa a largura.", "movimento": "A pílula cresce e vira o menu." },
+    { "id": "cheia", "nome": "Tela cheia", "bom": "Sites de marca, onde o menu também é um momento.", "celular": "Igual.", "movimento": "Um círculo nasce do botão e cobre a tela." },
+    { "id": "paleta", "nome": "Paleta de comandos", "bom": "Sistemas com muitas telas e gente que usa o teclado.", "celular": "Vira um botão de busca.", "movimento": "A caixa aparece com um leve zoom." }
+  ]
+}

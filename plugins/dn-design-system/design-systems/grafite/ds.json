@@ -1,0 +1,54 @@
+{
+  "nome": "grafite",
+  "titulo": "Grafite",
+  "descricao": "Escuro e técnico: grafite noturno no fundo, prata nos blocos, lima elétrico só no que se clica",
+  "versao": 1,
+  "camadas": {
+    "cores": "grafite",
+    "tipografia": "vitrine",
+    "medidas": "base",
+    "forma": "pilula",
+    "botoes": "base",
+    "campos": "base",
+    "cartoes": "base",
+    "avisos": "base",
+    "navegacao": "base",
+    "icones": "base",
+    "movimento": "estudio",
+    "regras": "base"
+  },
+  "proporcao": [
+    {
+      "papel": "dominante",
+      "token": "fundo",
+      "pct": 60,
+      "uso": "fundo da página e das áreas de trabalho"
+    },
+    {
+      "papel": "secundaria",
+      "token": "secundaria",
+      "pct": 30,
+      "uso": "faixas, blocos de ficha técnica, cabeçalhos de tabela e etiquetas fortes em prata, com texto em --sobre-secundaria"
+    },
+    {
+      "papel": "destaque",
+      "token": "primaria",
+      "pct": 10,
+      "uso": "só no que se clica: botão principal, chip ativo, ponto de estado"
+    }
+  ],
+  "referencias": [
+    {
+      "tipo": "link",
+      "url": "https://www.instagram.com/reel/DfsYOKQBtBg/",
+      "ensina": "Regra 60/30/10 de cor (o 10% é o que se clica), título display pesado e apertado, botão pílula na cor de destaque, etiquetas com ponto de cor e cartões bem arredondados. Só o estilo: marca, arte, modelo 3D e layout do vídeo não entram."
+    }
+  ],
+  "historico": [
+    {
+      "versao": 1,
+      "data": "2026-12-01",
+      "mudou": "criação a partir do reel das 3 paletas"
+    }
+  ]
+}

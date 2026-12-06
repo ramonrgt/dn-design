@@ -1,0 +1,8 @@
+<!-- Ação principal (uma por área) e secundária -->
+<button class="btn btn--primario btn--principal" type="submit">Assinar ração</button>
+<button class="btn btn--contorno" type="button">Voltar</button>
+<!-- Desativado diz o porquê: aria-disabled mantém o botão clicável para levar ao que falta -->
+<button class="btn btn--primario" type="button" aria-disabled="true" aria-describedby="porque">Assinar ração</button>
+<span class="porque" id="porque">Escolha o porte do cão para assinar.</span>
+<!-- Enviando: aria-busy trava o clique duplo; .giro é o indicador -->
+<button class="btn btn--primario" type="button" aria-busy="true"><span class="giro" aria-hidden="true"></span> Assinando…</button>

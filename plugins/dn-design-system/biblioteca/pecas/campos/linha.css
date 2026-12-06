@@ -1,0 +1,11 @@
+/* Campos · estilo Linha (estende: base). Só lê tokens: a cor continua a do design system.
+   O campo perde a caixa: fica só a linha de baixo (--borda-forte), no fundo da página. No foco a linha engrossa na primária;
+   no erro, a linha e o texto de ajuda vão para o perigo (o erro também é dito em palavras). A área de texto ganha fundo suave para mostrar onde escrever.
+   Estados: normal, passar o mouse (linha no texto), foco visível, erro, desativado (linha tracejada). Caixas, rádios, interruptores e chips ficam como na base. */
+.entrada{border-width:0 0 1px;border-radius:0;background:transparent;padding:0 var(--e1)}
+.entrada:where(:not(.is-off,:has(:disabled))):hover,.entrada.is-hover{border-bottom-color:var(--texto)}
+.entrada:focus-within,.entrada.is-foco{border-color:var(--primaria);box-shadow:inset 0 -2px 0 var(--primaria)}
+.entrada.is-erro,.entrada:has([aria-invalid="true"]){border-color:var(--perigo);box-shadow:inset 0 -2px 0 var(--perigo)}
+.entrada.is-off,.entrada:has(:disabled){background:transparent;border-color:var(--borda);border-bottom-style:dashed}
+.entrada.area{background:var(--superficie-2);border-radius:var(--raio-mini) var(--raio-mini) 0 0;padding:var(--e2) var(--e3) 0}
+.campo>label{font-size:var(--t0);letter-spacing:.04em;text-transform:uppercase;color:var(--texto-2)}

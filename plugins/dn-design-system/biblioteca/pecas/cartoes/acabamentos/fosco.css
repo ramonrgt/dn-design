@@ -1,0 +1,4 @@
+/* Cartões · acabamento Fosco (grupo Material). Só lê tokens; carregue depois do comum.css.
+   Cerâmica, o oposto do brilho: cor cheia, sem sombra, contorno discreto e grão quase invisível (5%). Parado. */
+[data-acab-cartao="fosco"] .cartao{background-color:var(--acab-base);border-color:color-mix(in srgb,var(--acab-sombra) 10%,transparent);box-shadow:none}
+[data-acab-cartao="fosco"] .cartao::after{background-color:var(--acab-luz);-webkit-mask:var(--acab-ruido);mask:var(--acab-ruido);opacity:calc(.05 * var(--acab-k))}

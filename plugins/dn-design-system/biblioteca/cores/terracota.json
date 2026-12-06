@@ -1,0 +1,6 @@
+{ "nome": "Terracota", "descricao": "Claro e quente, com primária terracota", "tema": "claro",
+  "tokens": { "fundo": "#F7F3EE", "superficie": "#FFFDFB", "superficie-2": "#F0E9E1", "borda": "#E3D9CE", "borda-forte": "#C2B3A3",
+    "texto": "#2A1F18", "texto-2": "#6B5B4F", "texto-3": "#76665A",
+    "primaria": "#B4532A", "primaria-forte": "#8F3F1E", "primaria-suave": "#FBEDE6", "sobre-primaria": "#FFFFFF",
+    "perigo": "#B42318", "sobre-perigo": "#FFFFFF", "perigo-fundo": "#FDECEA", "aviso": "#8A5A00", "sobre-aviso": "#FFFFFF", "aviso-fundo": "#FFF4D6", "sucesso": "#2F7A3E", "sobre-sucesso": "#FFFFFF", "info": "#1B5E9E", "info-fundo": "#E1EEFA",
+    "secundaria": "#3F4A32", "sobre-secundaria": "#FFFDFB", "secundaria-suave": "#EAECE0" } }

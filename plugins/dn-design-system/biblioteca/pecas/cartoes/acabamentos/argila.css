@@ -1,0 +1,4 @@
+/* Cartões · acabamento Argila (grupo Material). Só lê tokens; carregue depois do comum.css.
+   Claymorphism: cartão inflado, luz por dentro em cima, sombra por dentro embaixo e uma sombra macia por fora. Parado. */
+[data-acab-cartao="argila"] .cartao{background-color:var(--acab-base);border-color:color-mix(in srgb,var(--acab-luz) 14%,transparent);
+  box-shadow:inset 0 3px 6px color-mix(in srgb,var(--acab-luz) calc(30% * var(--acab-k)),transparent),inset 0 -8px 14px color-mix(in srgb,var(--acab-sombra) calc(16% * var(--acab-k)),transparent),0 16px 30px -16px color-mix(in srgb,var(--acab-sombra) 50%,transparent)}

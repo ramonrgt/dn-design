@@ -1,0 +1,87 @@
+/* Camada Avisos · forma base. Só lê tokens (cor, medida, forma e movimento).
+   Tipos: alerta na página (.alerta, .alerta--info, .alerta--aviso, .alerta--erro, .alerta--sucesso), recado flutuante (.recados > .recado, .recado--erro),
+   diálogo de confirmação (<dialog class="dialogo">), estados de uma área (.estado--carregando, .estado--sucesso, .estado--vazio, .estado--erro).
+   Alerta: fica na página enquanto vale (erro que impede o trabalho é alerta, nunca recado). Leva ícone, o que houve em negrito e o que fazer.
+   Recado: confirma o que acabou de acontecer longe do clique. A pilha <div class="recados" role="status" aria-live="polite"> fica fixa no
+   <body> desde o carregamento (região viva estável) e o script põe e tira os .recado dentro dela; some em 5 s (8 s com ação), pausa com o
+   mouse ou o foco em cima, no máximo 3 empilhados; a ação é um verbo ("Desfazer"). O sumiço e a pausa são do script da tela.
+   Diálogo: só para confirmar o que não tem volta. Abra com showModal() (prende o foco e o Esc fecha); o título pergunta, o texto diz a
+   consequência, os botões dizem a ação ("Cancelar assinatura", nunca "OK"/"Sim"); o foco começa no botão que não destrói.
+   Estado: ocupa o lugar do conteúdo da área. Carregando até 10 s só gira; vazio traz a ação que resolve; erro traz "Tentar de novo".
+   Precisa de: Botões (.btn) e Ícones; a exportação leva os dois junto.
+   Estados de peça: .recado__acao e .recado__fechar têm :hover e :focus-visible e crescem até o alvo de toque no celular.
+   Movimento: só transform e opacity, pelos tokens; com prefers-reduced-motion tudo para, menos o giro do carregando, que fica devagar
+   (2,4 s por volta), porque diz que algo está acontecendo. */
+
+/* ----- Alerta na página ----- */
+.alerta{display:flex;align-items:flex-start;gap:var(--e3);padding:var(--e3) var(--e4);border:1px solid var(--borda);border-radius:min(var(--raio-cartao),16px);
+  background:var(--superficie);color:var(--texto);font:400 var(--t2)/1.45 var(--fonte-texto)}
+.alerta>svg{width:var(--icone-p);height:var(--icone-p);margin-top:2px;flex:none}
+.alerta p{color:inherit;margin:0;min-width:0}
+.alerta strong{font-weight:700}
+.alerta .btn{margin-left:auto;align-self:center;flex:none}
+/* informação: a cor de informação da paleta (--info); paleta sem ela fica no alerta neutro */
+.alerta--info{background:linear-gradient(var(--info-fundo,transparent),var(--info-fundo,transparent)),var(--fundo);color:var(--info,var(--texto));border-color:color-mix(in srgb,var(--info,var(--texto)) 25%,transparent)}
+.alerta--aviso{background:linear-gradient(var(--aviso-fundo),var(--aviso-fundo)),var(--fundo);color:var(--aviso);border-color:color-mix(in srgb,var(--aviso) 25%,transparent)}
+.alerta--erro{background:linear-gradient(var(--perigo-fundo),var(--perigo-fundo)),var(--fundo);color:var(--perigo);border-color:color-mix(in srgb,var(--perigo) 25%,transparent)}
+.alerta--sucesso{background:color-mix(in srgb,var(--sucesso) 4%,var(--fundo));color:var(--sucesso);border-color:color-mix(in srgb,var(--sucesso) 25%,transparent)}
+/* o botão de contorno dentro do alerta herda a cor do alerta */
+.alerta:is(.alerta--info,.alerta--aviso,.alerta--erro,.alerta--sucesso) .btn--contorno{color:inherit;border-color:currentColor;background:transparent}
+.alerta:is(.alerta--info,.alerta--aviso,.alerta--erro,.alerta--sucesso) .btn--contorno:is(:hover,.is-hover){background:color-mix(in srgb,currentColor 10%,transparent)}
+
+/* ----- Recado flutuante (toast) ----- */
+.recados{position:fixed;left:50%;bottom:var(--e5);transform:translateX(-50%);z-index:50;display:flex;flex-direction:column;gap:var(--e2);
+  width:min(440px,calc(100% - 2 * var(--e4)));pointer-events:none}
+.recado{display:flex;align-items:center;gap:var(--e3);min-height:52px;padding:var(--e2) var(--e2) var(--e2) var(--e4);border-radius:min(var(--raio-cartao),18px);
+  background:var(--secundaria);color:var(--sobre-secundaria);font:500 var(--t2)/1.35 var(--fonte-texto);pointer-events:auto;
+  box-shadow:0 12px 32px color-mix(in srgb,var(--texto) 22%,transparent);animation:ds-recado-chega var(--dur-media) var(--curva-chega)}
+.recado>svg{width:var(--icone-m);height:var(--icone-m);flex:none;color:var(--sobre-secundaria)}
+.recado>span{flex:1;min-width:0}
+.recado__acao,.recado__fechar{display:inline-grid;place-items:center;flex:none;height:36px;border:0;background:transparent;color:inherit;cursor:pointer;
+  transition:background-color var(--dur-rapida) var(--curva-chega)}
+.recado__acao{padding:0 var(--e3);border-radius:var(--raio-peca);font:700 var(--t2)/1 var(--fonte-texto);text-decoration:underline;text-underline-offset:3px}
+.recado__fechar{width:36px;border-radius:50%}
+.recado__fechar svg{width:var(--icone-p);height:var(--icone-p)}
+.recado__acao:hover,.recado__fechar:hover,.recado__acao.is-hover{background:color-mix(in srgb,currentColor 14%,transparent)}
+.recado__acao:focus-visible,.recado__fechar:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.recado--erro{background:var(--perigo);color:var(--sobre-perigo)}
+.recado--erro>svg{color:var(--sobre-perigo)}
+.recado.is-saindo{opacity:0;transform:translateY(8px);transition:opacity calc(var(--dur-media) * .66) var(--curva-chega),transform calc(var(--dur-media) * .66) var(--curva-chega)}
+@keyframes ds-recado-chega{from{opacity:0;transform:translateY(8px) scale(.98)}}
+@media (max-width:767px){.recados{bottom:calc(var(--e4) + env(safe-area-inset-bottom,0px))}.recado__acao,.recado__fechar{height:var(--alvo-toque);min-width:var(--alvo-toque)}}
+
+/* ----- Diálogo de confirmação ----- */
+.dialogo{width:min(440px,calc(100% - 2 * var(--e4)));max-height:calc(100% - 2 * var(--e4));border:0;padding:var(--e5);border-radius:var(--raio-cartao);
+  background:var(--fundo);color:var(--texto);box-shadow:0 24px 56px color-mix(in srgb,var(--texto) 30%,transparent)}
+.dialogo[open]{animation:ds-dialogo-chega var(--dur-lenta) var(--curva-chega)}
+.dialogo::backdrop{background:color-mix(in srgb,var(--texto) 50%,transparent)}
+.dialogo__marca{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--perigo-fundo);color:var(--perigo);margin-bottom:var(--e4)}
+.dialogo__marca svg{width:var(--icone-m);height:var(--icone-m)}
+.dialogo h2{font:800 var(--t4)/1.2 var(--fonte-titulo);letter-spacing:-.01em;margin:0 0 var(--e2)}
+.dialogo p{color:var(--texto-2);font:400 var(--t2)/1.5 var(--fonte-texto);margin:0}
+.dialogo__acoes{display:flex;justify-content:flex-end;gap:var(--e2);margin-top:var(--e5);flex-wrap:wrap}
+@keyframes ds-dialogo-chega{from{opacity:0;transform:scale(.96)}}
+@media (max-width:767px){.dialogo__acoes{flex-direction:column-reverse}.dialogo__acoes .btn{width:100%}}
+
+/* ----- Estados de uma área ----- */
+.estado{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:var(--e3);padding:var(--e6) var(--e5);
+  min-height:220px;font:400 var(--t2)/1.45 var(--fonte-texto);color:var(--texto-2)}
+.estado h3{font:700 var(--t3)/1.25 var(--fonte-titulo);color:var(--texto);margin:0}
+.estado p{margin:0}
+.estado__selo{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--superficie-2);color:var(--texto-2)}
+.estado__selo svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:var(--icone-traco);stroke-linecap:round;stroke-linejoin:round}
+.estado--carregando .estado__selo{color:var(--texto)}
+.estado--carregando .estado__selo svg{animation:ds-gira 1s linear infinite}
+.estado--sucesso .estado__selo{background:color-mix(in srgb,var(--sucesso) 14%,var(--fundo));color:var(--sucesso);animation:ds-pulo var(--dur-lenta) var(--curva-chega)}
+.estado--sucesso .estado__selo svg{animation:ds-tique var(--dur-lenta) var(--curva-chega) 120ms both}
+.estado--vazio .estado__selo{background:transparent;border:1.5px dashed var(--borda-forte)}
+.estado--erro .estado__selo{background:var(--perigo-fundo);color:var(--perigo)}
+@keyframes ds-gira{to{transform:rotate(360deg)}}
+@keyframes ds-tique{from{opacity:0;transform:scale(.5) rotate(-15deg)}}
+@keyframes ds-pulo{from{transform:scale(.8);opacity:0}}
+
+@media (prefers-reduced-motion:reduce){
+  .recado,.dialogo[open],.estado--sucesso .estado__selo{animation:none}
+  .recado.is-saindo,.recado__acao,.recado__fechar{transition:none}
+  .estado--sucesso .estado__selo svg{animation:none}
+  .estado--carregando .estado__selo svg{animation-duration:2.4s}}

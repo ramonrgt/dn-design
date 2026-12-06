@@ -1,0 +1,11 @@
+/* Cartões · estilo Com imagem (estende: base). Só lê tokens: a cor continua a do design system e o canto vem da camada Forma.
+   Origem: DN Design System · Fatia 11 · licença do plugin
+   A imagem (img, picture ou .cartao__foto) que abre o cartão vai de ponta a ponta no alto, sem respiro, num fundo superficie-2;
+   o texto fica abaixo com o respiro normal. Cartão sem imagem fica como o da base, sem borda e com sombra curta.
+   Estados: os da base (escolha com passar o mouse, escolhido, foco visível, desativado; carregando e vazio). Bloco e destaque ficam cheios. */
+.cartao{border-color:transparent;overflow:hidden;box-shadow:0 1px 2px color-mix(in srgb,var(--texto) 10%,transparent),0 0 0 1px color-mix(in srgb,var(--texto) 6%,transparent)}
+.cartao:has(> :is(img,picture,.cartao__foto):first-child){padding-top:0}
+.cartao > :is(img,picture,.cartao__foto):first-child{display:grid;place-items:center;width:calc(100% + 2 * var(--e5));max-width:none;margin:0 calc(-1 * var(--e5));height:auto;min-height:120px;max-height:220px;aspect-ratio:16/9;object-fit:cover;background:var(--superficie-2)}
+.cartao__foto{display:grid;place-items:center;overflow:hidden;min-height:120px;background:linear-gradient(160deg,var(--primaria-suave),var(--superficie-2))}
+.cartao--escolha:hover,.cartao--escolha.is-hover{box-shadow:0 2px 6px color-mix(in srgb,var(--texto) 14%,transparent),0 0 0 1px var(--borda-forte)}
+.cartao:has(> :is(img,picture,.cartao__foto):first-child){flex-direction:column;align-items:stretch}

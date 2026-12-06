@@ -1,0 +1,224 @@
+{
+ "nome": "Lucide",
+ "versao": "1.85.0",
+ "licenca": "ISC (ícones derivados do Feather: MIT)",
+ "fonte": "https://lucide.dev",
+ "icones": [
+  {
+   "nome": "casa",
+   "lucide": "house"
+  },
+  {
+   "nome": "busca",
+   "lucide": "search"
+  },
+  {
+   "nome": "filtro",
+   "lucide": "funnel"
+  },
+  {
+   "nome": "mais",
+   "lucide": "plus"
+  },
+  {
+   "nome": "menos",
+   "lucide": "minus"
+  },
+  {
+   "nome": "fechar",
+   "lucide": "x"
+  },
+  {
+   "nome": "confirmar",
+   "lucide": "check"
+  },
+  {
+   "nome": "voltar",
+   "lucide": "arrow-left"
+  },
+  {
+   "nome": "avancar",
+   "lucide": "arrow-right"
+  },
+  {
+   "nome": "abrir",
+   "lucide": "chevron-down"
+  },
+  {
+   "nome": "seguir",
+   "lucide": "chevron-right"
+  },
+  {
+   "nome": "menu",
+   "lucide": "menu"
+  },
+  {
+   "nome": "opcoes",
+   "lucide": "ellipsis-vertical"
+  },
+  {
+   "nome": "editar",
+   "lucide": "pencil"
+  },
+  {
+   "nome": "excluir",
+   "lucide": "trash-2"
+  },
+  {
+   "nome": "copiar",
+   "lucide": "copy"
+  },
+  {
+   "nome": "baixar",
+   "lucide": "download"
+  },
+  {
+   "nome": "subir",
+   "lucide": "upload"
+  },
+  {
+   "nome": "compartilhar",
+   "lucide": "share-2"
+  },
+  {
+   "nome": "link-externo",
+   "lucide": "external-link"
+  },
+  {
+   "nome": "pessoa",
+   "lucide": "user"
+  },
+  {
+   "nome": "pessoas",
+   "lucide": "users"
+  },
+  {
+   "nome": "ajustes",
+   "lucide": "settings"
+  },
+  {
+   "nome": "sino",
+   "lucide": "bell"
+  },
+  {
+   "nome": "email",
+   "lucide": "mail"
+  },
+  {
+   "nome": "telefone",
+   "lucide": "phone"
+  },
+  {
+   "nome": "mensagem",
+   "lucide": "message-circle"
+  },
+  {
+   "nome": "calendario",
+   "lucide": "calendar"
+  },
+  {
+   "nome": "relogio",
+   "lucide": "clock"
+  },
+  {
+   "nome": "local",
+   "lucide": "map-pin"
+  },
+  {
+   "nome": "carrinho",
+   "lucide": "shopping-cart"
+  },
+  {
+   "nome": "sacola",
+   "lucide": "shopping-bag"
+  },
+  {
+   "nome": "pacote",
+   "lucide": "package"
+  },
+  {
+   "nome": "entrega",
+   "lucide": "truck"
+  },
+  {
+   "nome": "cartao",
+   "lucide": "credit-card"
+  },
+  {
+   "nome": "dinheiro",
+   "lucide": "banknote"
+  },
+  {
+   "nome": "coracao",
+   "lucide": "heart"
+  },
+  {
+   "nome": "estrela",
+   "lucide": "star"
+  },
+  {
+   "nome": "ver",
+   "lucide": "eye"
+  },
+  {
+   "nome": "esconder",
+   "lucide": "eye-off"
+  },
+  {
+   "nome": "cadeado",
+   "lucide": "lock"
+  },
+  {
+   "nome": "sair",
+   "lucide": "log-out"
+  },
+  {
+   "nome": "info",
+   "lucide": "info"
+  },
+  {
+   "nome": "atencao",
+   "lucide": "triangle-alert"
+  },
+  {
+   "nome": "erro",
+   "lucide": "circle-alert"
+  },
+  {
+   "nome": "sucesso",
+   "lucide": "circle-check"
+  },
+  {
+   "nome": "carregando",
+   "lucide": "loader-circle"
+  },
+  {
+   "nome": "atualizar",
+   "lucide": "refresh-cw"
+  },
+  {
+   "nome": "imagem",
+   "lucide": "image"
+  },
+  {
+   "nome": "documento",
+   "lucide": "file-text"
+  },
+  {
+   "nome": "pata",
+   "lucide": "paw-print"
+  },
+  {
+   "nome": "grafico",
+   "lucide": "chart-column"
+  },
+  {
+   "nome": "sem-resultado",
+   "lucide": "search-x"
+  },
+  {
+   "nome": "caixa",
+   "lucide": "inbox"
+  }
+ ]
+}

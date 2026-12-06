@@ -1,0 +1,46 @@
+{
+  "nome": "Sálvia",
+  "descricao": "Claro e quente: Sage Fog no fundo, Claret Wine nos blocos e no texto, Tangerine Flash só no que se clica (cores exatas da referência)",
+  "nomesCores": {
+    "fundo": "Sage Fog",
+    "secundaria": "Claret Wine",
+    "primaria": "Tangerine Flash"
+  },
+  "tema": "claro",
+  "aceitos": [
+    {
+      "par": "sobre-primaria / primaria",
+      "motivo": "Cor exata da referência, decisão do Ramon (01/12): não alterar"
+    },
+    {
+      "par": "primaria / fundo",
+      "motivo": "Cor exata da referência, decisão do Ramon (01/12): não alterar"
+    }
+  ],
+  "tokens": {
+    "fundo": "#D7DDD2",
+    "superficie": "#CDD4C8",
+    "superficie-2": "#C3CBBD",
+    "borda": "#B4BCAD",
+    "borda-forte": "#8E978A",
+    "texto": "#4B1B27",
+    "texto-2": "#5E4A4F",
+    "texto-3": "#56474B",
+    "primaria": "#FF6B1A",
+    "primaria-forte": "#E85A0C",
+    "texto-primaria": "#9C3D08",
+    "primaria-suave": "#FBD9C4",
+    "sobre-primaria": "#FFFFFF",
+    "perigo": "#961C15",
+    "sobre-perigo": "#FFFFFF",
+    "perigo-fundo": "#F4DEDA",
+    "aviso": "#6E4A00", "sobre-aviso": "#FFFFFF",
+    "aviso-fundo": "#F3E6C0",
+    "sucesso": "#22552A", "sobre-sucesso": "#FFFFFF",
+    "info": "#1F4E79",
+    "info-fundo": "#D5E3EE",
+    "secundaria": "#4B1B27",
+    "sobre-secundaria": "#F1ECE2",
+    "secundaria-suave": "rgba(75,27,39,.10)"
+  }
+}

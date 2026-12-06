@@ -1,0 +1,7 @@
+/* Cartões · estilo Ponta redonda (estende: base). Só lê tokens: a cor continua a do design system.
+   O canto do cartão é o dobro do canto da camada Forma (nunca menos que --e5), e o respiro dos lados cresce junto (--e6) para o texto não encostar na curva.
+   Etiqueta e avatar ficam em pílula. Estados: os da base (escolha com passar o mouse, escolhido, foco visível, desativado; carregando e vazio). */
+.cartao{border-radius:max(calc(var(--raio-cartao) * 2),var(--e5));padding:var(--e5) var(--e6)}
+.etiqueta{border-radius:999px}
+.cartao .av{border-radius:50%}
+@media (max-width:767px){.cartao{padding:var(--e5)}}

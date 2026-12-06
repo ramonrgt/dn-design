@@ -1,0 +1,9 @@
+/* Cartões · acabamento Vidro fosco (grupo Transparência). Só lê tokens; carregue depois do comum.css.
+   Receita do acrílico: mais desfoque, um véu da cor (4%) e grão fino estático. Mais opaco que o vidro (82%).
+   Sem desfoque no navegador, fica quase cheio; com transparência reduzida, cheio e sem grão. Custo: backdrop-filter maior. */
+[data-acab-cartao="vidro-fosco"] .cartao{background-color:color-mix(in srgb,var(--acab-base) calc(100% - 18% * var(--acab-k)),transparent);border-color:color-mix(in srgb,var(--acab-luz) 18%,transparent);
+  -webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2);
+  box-shadow:inset 0 0 0 999px color-mix(in srgb,var(--acab-cor) calc(4% * var(--acab-k)),transparent),inset 0 1px 0 color-mix(in srgb,var(--acab-luz) 22%,transparent),0 10px 28px -14px color-mix(in srgb,var(--acab-sombra) 40%,transparent)}
+[data-acab-cartao="vidro-fosco"] .cartao::after{background-color:var(--acab-luz);-webkit-mask:var(--acab-ruido);mask:var(--acab-ruido);opacity:calc(.1 * var(--acab-k))}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){[data-acab-cartao="vidro-fosco"] .cartao{background-color:color-mix(in srgb,var(--acab-base) 94%,transparent)}}
+@media (prefers-reduced-transparency:reduce){[data-acab-cartao="vidro-fosco"] .cartao{background-color:var(--acab-base)}[data-acab-cartao="vidro-fosco"] .cartao::after{display:none}}

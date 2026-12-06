@@ -1,0 +1,13 @@
+/* Cartões · estilo Cheio 100% (estende: base). Só lê tokens: a cor continua a do design system e o canto vem da camada Forma.
+   O cartão é um bloco de cor cheia na superfície forte (--superficie-2), sem borda: separa pelo tom, não pela linha.
+   Os pares de contraste são os de texto sobre superficie-2, já medidos na paleta. Bloco, destaque e faixa ficam como na base.
+   Estados: escolha com passar o mouse (tom um pouco mais forte), escolhido (anel na primária), foco visível, desativado; vazio com borda tracejada. */
+.cartao{background:var(--superficie-2);--cartao-fundo:var(--superficie-2);border-color:transparent}
+/* a regra acima vem depois da base: bloco e destaque voltam à cor própria */
+.cartao--bloco{background:var(--secundaria);--cartao-fundo:var(--secundaria)}
+.cartao--destaque{background:var(--primaria);--cartao-fundo:var(--primaria)}
+.cartao .li{border-bottom-color:color-mix(in srgb,var(--texto) 12%,transparent)}
+.cartao .esq{background:color-mix(in srgb,var(--texto) 10%,transparent)}
+.cartao--vazio{border-color:var(--borda-forte)}
+.cartao--escolha .rd{background:var(--fundo)}
+.cartao--escolha:hover,.cartao--escolha.is-hover{border-color:transparent;box-shadow:inset 0 0 0 1px var(--borda-forte)}

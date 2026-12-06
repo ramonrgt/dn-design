@@ -1,0 +1,4 @@
+{ "nome": "Mola",
+  "descricao": "Movimento com um leve passar do ponto ao chegar, como mola: 160 ms no retorno de clique, 260 ms em menu, aba e recado, 360 ms em diálogo. Viaja com saída suave. Saída com 2/3 da entrada; parado com redução de movimento.",
+  "tokens": { "dur-rapida": "160ms", "dur-media": "260ms", "dur-lenta": "360ms",
+    "curva-chega": "cubic-bezier(.34,1.56,.64,1)", "curva-viaja": "cubic-bezier(.45,0,.2,1.15)" } }

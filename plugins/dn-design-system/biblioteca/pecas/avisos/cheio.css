@@ -1,0 +1,15 @@
+/* Avisos · estilo Caixa cheia (estende: base). Só lê tokens: a cor continua a do design system e o canto vem da camada Forma.
+   Origem: DN Design System · Fatia 11 · licença do plugin
+   O alerta é uma caixa cheia na cor do estado, sem borda; o texto usa o "texto sobre" de cada estado (sobre-sucesso,
+   sobre-aviso, sobre-perigo), escolhido pela vitrine para ler bem em cima do tom. A informação usa o bloco secundário.
+   O recado é a caixa cheia na cor do texto, com o fundo como letra (o par de maior contraste da paleta). */
+.alerta{border-color:transparent;border-radius:min(var(--raio-cartao),12px)}
+.alerta--info{background:var(--secundaria);color:var(--sobre-secundaria);border-color:transparent}
+.alerta--sucesso{background:var(--sucesso);color:var(--sobre-sucesso,var(--sobre-perigo));border-color:transparent}
+.alerta--aviso{background:var(--aviso);color:var(--sobre-aviso,var(--sobre-perigo));border-color:transparent}
+.alerta--erro{background:var(--perigo);color:var(--sobre-perigo);border-color:transparent}
+.alerta strong{font-weight:800}
+.recado{background:var(--texto);color:var(--fundo)}
+.recado>svg{color:var(--fundo)}
+.recado--erro{background:var(--perigo);color:var(--sobre-perigo)}
+.recado--erro>svg{color:var(--sobre-perigo)}

@@ -1,0 +1,15 @@
+/* Camada Ícones · forma base. Só lê tokens: a cor é a do texto em volta (currentColor), o tamanho e o traço vêm de --icone-*.
+   Biblioteca: Lucide (licença ISC; os derivados do Feather são MIT), traço único, grade de 24. Os SVG ficam em icones/NOME.svg.
+   Tamanhos: .icone (20 px, --icone-m) · .icone--p (16 px, --icone-p: dentro de botão, campo e lista) · .icone--g (24 px, --icone-g: título, estado vazio).
+   Uso: cole o SVG do arquivo direto na tela (já vem com class="icone" e aria-hidden), ou use <i data-ic="busca"></i> com icones/icones.js.
+   Ícone sozinho num botão: o botão leva aria-label com o que ele faz. Ícone ao lado de texto: fica aria-hidden. */
+.icone{width:var(--icone-m);height:var(--icone-m);flex:none;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;
+  stroke-width:var(--icone-traco);stroke-linecap:round;stroke-linejoin:round}
+/* Desenho de um pacote trazido da Iconify (Phosphor, Tabler...): cheio ou com o traço próprio dele, na cor do texto. */
+.icone--pacote{fill:currentColor;stroke:none}
+.icone--p{width:var(--icone-p);height:var(--icone-p)}
+.icone--g{width:var(--icone-g);height:var(--icone-g)}
+/* Ícone que gira (carregando): só ele, nunca o texto ao lado; com redução de movimento gira devagar. */
+.icone--gira{animation:ds-gira 1s linear infinite}
+@keyframes ds-gira{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.icone--gira{animation-duration:2.4s}}

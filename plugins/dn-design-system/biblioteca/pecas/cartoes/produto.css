@@ -1,0 +1,11 @@
+/* Cartões · estilo De produto (estende: base). Só lê tokens: a cor continua a do design system e o canto vem da camada Forma.
+   Origem: DN Design System · Fatia 11 · licença do plugin
+   Para vender: a foto (img, picture ou .cartao__foto) fica à esquerda num quadro superficie-2 e o texto à direita;
+   o preço (.kpi ou b dentro de .preco) sai na cor do texto da primária. No celular (até 480 px) a foto sobe e o texto desce.
+   Cartão sem foto fica como o da base. Estados: os da base (escolha com passar o mouse, escolhido, foco visível, desativado). */
+.cartao:has(> :is(img,picture,.cartao__foto)){display:grid;grid-template-columns:minmax(72px,32%) minmax(0,1fr);align-items:center;column-gap:var(--e4)}
+.cartao > :is(img,picture,.cartao__foto){grid-row:1 / span 6;align-self:stretch;width:100%;height:auto;min-height:96px;max-height:200px;object-fit:contain;border-radius:min(var(--raio-cartao),12px);background:var(--superficie-2)}
+.cartao__foto{display:grid;place-items:center;overflow:hidden;background:linear-gradient(160deg,var(--primaria-suave),var(--superficie-2))}
+.cartao .kpi,.cartao .preco b{color:var(--texto-primaria,var(--primaria-forte))}
+.cartao .kpi{font-size:var(--t5)}
+@media (max-width:480px){.cartao:has(> :is(img,picture,.cartao__foto)){grid-template-columns:minmax(0,1fr)}.cartao > :is(img,picture,.cartao__foto){grid-row:auto;max-height:160px}}

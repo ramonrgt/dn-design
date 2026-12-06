@@ -1,0 +1,12 @@
+/* Cartões · estilo Borda marcada (estende: base). Só lê tokens: a cor continua a do design system.
+   Origem: DN Design System · Fatia 11 · licença do plugin
+   Borda grossa na cor do texto e uma sombra dura deslocada, sem desfoque (cara de papel recortado). O canto fica curto (no máximo 8 px),
+   para a sombra dura não brigar com a curva. A borda e a sombra usam a cor do texto, que já tem contraste medido com o fundo.
+   Estados: escolha com passar o mouse (o cartão sobe na direção da sombra), escolhido (sombra na primária), foco visível, desativado. */
+.cartao{border:2px solid var(--texto);border-radius:min(var(--raio-cartao),8px);box-shadow:4px 4px 0 var(--texto)}
+.cartao--bloco,.cartao--destaque{border-color:var(--texto)}
+.cartao--escolha{transition:transform var(--dur-rapida) var(--curva-chega),box-shadow var(--dur-rapida) var(--curva-chega)}
+.cartao--escolha:hover,.cartao--escolha.is-hover{border-color:var(--texto);transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--texto)}
+.cartao--escolha:has(input:checked){border-color:var(--texto);box-shadow:4px 4px 0 var(--primaria)}
+.cartao--escolha:has(input:focus-visible){box-shadow:4px 4px 0 var(--texto),0 0 0 3px var(--fundo),0 0 0 5px var(--primaria)}
+@media (prefers-reduced-motion:reduce){.cartao--escolha:hover,.cartao--escolha.is-hover{transform:none}}

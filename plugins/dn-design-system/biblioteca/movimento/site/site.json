@@ -1,0 +1,96 @@
+{
+  "origem": "Fatia 11H (03/12/2026), caderno de ideias 3.5. Receitas próprias do DN Design System, sem dependência; licença MIT do plugin.",
+  "padrao": ["revelar", "quase"],
+  "estilos": [
+    {
+      "id": "camera",
+      "nome": "A câmera que nunca desliga",
+      "como": "Um produto cresce e vira a tela seguinte; um detalhe dessa tela vira a próxima. Sem corte: parece uma câmera só.",
+      "onde": "Vitrine de produto, portfólio, lançamento",
+      "peso": 3,
+      "uso": "Clique num produto, depois no detalhe.",
+      "parado": "Troca de tela na hora, sem zoom.",
+      "receita": "Marque o que abre a próxima tela com data-camera e chame dsMotionSite.camera(origem, conteudo): uma caixa sai do tamanho da origem e cresce até ocupar a área, e o conteúdo novo entra por dentro dela (650 ms, cubic-bezier(.65,0,.35,1)). O próximo detalhe faz o mesmo, a partir dele. Nunca corte seco entre as telas."
+    },
+    {
+      "id": "angulo",
+      "nome": "Rolagem que muda o ângulo",
+      "como": "Ao rolar, o produto gira, aproxima e afasta. A cena nunca para.",
+      "onde": "Página de produto, lançamento",
+      "peso": 3,
+      "uso": "Role dentro da caixa.",
+      "parado": "Produto parado de frente; o texto troca.",
+      "receita": "Uma seção alta (3 telas) com a cena presa (position:sticky) e o produto com data-angulo. O site.js gira (rotateY até 540°), inclina e aproxima o produto conforme a rolagem dentro da seção. Use transform só, nunca top/left."
+    },
+    {
+      "id": "camadas",
+      "nome": "Camadas em profundidade",
+      "como": "Fundo, meio e frente andam em velocidades diferentes. Dá espaço sem girar nada.",
+      "onde": "Vitrine, sites de marca, viagem",
+      "peso": 2,
+      "uso": "Role dentro da caixa.",
+      "parado": "Todas as camadas andam juntas.",
+      "receita": "Cada camada leva data-camada com a velocidade (0.1 no fundo, 1 na frente). O site.js move cada uma com translateY proporcional à rolagem da seção. No máximo 4 camadas."
+    },
+    {
+      "id": "revelar",
+      "nome": "Revelar ao rolar",
+      "como": "Cada bloco entra quando chega na tela, um depois do outro.",
+      "onde": "Quase tudo, inclusive loja",
+      "peso": 1,
+      "uso": "Role dentro da caixa.",
+      "parado": "Os blocos já estão no lugar.",
+      "receita": "Blocos com data-revelar começam 30 px abaixo e transparentes; quando um quarto deles entra na tela, ganham a classe is-visivel (500 ms, cubic-bezier(.2,.8,.2,1)), com 90 ms de atraso entre vizinhos. Só a primeira vez."
+    },
+    {
+      "id": "prende",
+      "nome": "Seção que prende",
+      "como": "A tela para de rolar um momento e o conteúdo troca no lugar.",
+      "onde": "Explicação em passos, produto com várias fotos",
+      "peso": 2,
+      "uso": "Role dentro da caixa.",
+      "parado": "Os passos aparecem um embaixo do outro.",
+      "receita": "Seção data-prende com altura de uma tela por passo; dentro, uma cena presa (position:sticky; top:0) com os passos data-passo. O site.js liga is-ativo no passo da vez e mostra a barra de progresso."
+    },
+    {
+      "id": "lado",
+      "nome": "Rolagem de lado",
+      "como": "Você rola para baixo e um trecho anda na horizontal.",
+      "onde": "Galeria, linha do tempo, coleção",
+      "peso": 2,
+      "uso": "Role dentro da caixa.",
+      "parado": "A fileira rola de lado com o dedo ou a barra.",
+      "receita": "Seção data-lado alta, com a cena presa e uma fileira data-trilho. O site.js empurra a fileira com translateX conforme a rolagem vertical, até mostrar o último item. Parado, a fileira vira rolagem de lado comum."
+    },
+    {
+      "id": "texto",
+      "nome": "Texto que se monta",
+      "como": "O título entra palavra a palavra, no ritmo da rolagem.",
+      "onde": "Manifesto, abertura de marca",
+      "peso": 1,
+      "uso": "Role dentro da caixa.",
+      "parado": "O título aparece inteiro.",
+      "receita": "Título com data-texto-monta: o site.js separa as palavras e acende uma por vez conforme a rolagem (220 ms cada). O texto inteiro fica no HTML, para leitor de tela e busca."
+    },
+    {
+      "id": "ponteiro",
+      "nome": "Reação ao ponteiro",
+      "como": "As peças inclinam e brilham onde o ponteiro está; o botão é atraído. No celular, reagem ao toque.",
+      "onde": "Portfólio, loja de produto bonito",
+      "peso": 2,
+      "uso": "Passe o mouse ou toque nos produtos.",
+      "parado": "Nada inclina; o botão só muda de cor.",
+      "receita": "Peças com data-ponteiro inclinam até 9° para o lado do ponteiro e ganham um brilho no ponto; botão com data-atrai anda 30% na direção do ponteiro quando ele chega a 120 px. Voltam ao sair (300 ms)."
+    },
+    {
+      "id": "quase",
+      "nome": "Quase parado",
+      "como": "Só o essencial: o botão reage, a tela troca suave. Motion não atrapalha o trabalho.",
+      "onde": "Sistema de trabalho, painel, cadastro",
+      "peso": 1,
+      "uso": "Clique num pedido.",
+      "parado": "Igual, sem o esmaecer da troca.",
+      "receita": "Só o retorno do clique (120 ms na cor ou na borda) e a troca de tela com esmaecer de 160 ms. Nada entra rolando, nada se mexe sozinho."
+    }
+  ]
+}

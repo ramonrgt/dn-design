@@ -1,0 +1,33 @@
+/* Camada Botões · forma base. Só lê tokens: nenhuma cor fixa aqui (a cor vem da camada Cores).
+   Tipos: .btn--primario .btn--secundario .btn--contorno .btn--fantasma .btn--perigo .btn--icone
+   Estados: :hover :focus-visible :active [disabled] [aria-busy="true"]
+   As classes .is-hover .is-foco .is-press só servem para a vitrine mostrar o estado parado. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--e2);height:var(--altura-peca);padding:0 var(--e4);min-width:var(--botao-minimo);
+  border-radius:var(--raio-peca);font:600 var(--t2)/1 var(--fonte-texto);border:1px solid transparent;cursor:pointer;white-space:nowrap;
+  transition:background-color var(--dur-rapida) var(--curva-chega),box-shadow var(--dur-rapida) var(--curva-chega),transform var(--dur-rapida) var(--curva-chega)}
+.btn svg{width:var(--icone-p,16px);height:var(--icone-p,16px);flex:none}
+.btn--principal{min-width:var(--botao-principal)}
+.btn--primario{background:var(--primaria);color:var(--sobre-primaria)}
+.btn--primario:hover,.btn--primario.is-hover{background:var(--primaria-forte)}
+.btn--secundario{background:var(--primaria-suave);color:var(--texto-primaria,var(--primaria-forte))}
+.btn--secundario:hover,.btn--secundario.is-hover{background:color-mix(in srgb,var(--primaria-suave),var(--primaria) 18%)}
+.btn--contorno{background:transparent;color:var(--texto);border-color:var(--borda-forte)}
+.btn--contorno:hover,.btn--contorno.is-hover{border-color:var(--texto-2);background:var(--superficie-2)}
+.btn--fantasma{background:transparent;color:var(--texto-primaria,var(--primaria-forte))}
+.btn--fantasma:hover,.btn--fantasma.is-hover{background:var(--primaria-suave)}
+.btn--perigo{background:var(--perigo);color:var(--sobre-perigo)}
+.btn--perigo:hover,.btn--perigo.is-hover{background:color-mix(in srgb,var(--perigo),var(--texto) 12%)}
+.btn--icone{min-width:0;width:var(--altura-peca);padding:0;background:transparent;border-color:var(--borda-forte);color:var(--texto)}
+.btn--icone:hover,.btn--icone.is-hover{background:var(--superficie-2)}
+.btn:focus-visible,.btn.is-foco{outline:none;box-shadow:0 0 0 2px var(--fundo),0 0 0 4px var(--primaria)}
+.btn:active,.btn.is-press{transform:scale(.97);filter:brightness(.92)}
+.btn[disabled],.btn[aria-disabled="true"]{background:var(--superficie-2);color:var(--texto-3);border-color:var(--borda);cursor:not-allowed;transform:none;filter:none}
+.btn--fantasma[disabled]{background:transparent;border-color:transparent}
+.btn[aria-busy="true"]{cursor:progress}
+.giro{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:ds-gira .8s linear infinite}
+@keyframes ds-gira{to{transform:rotate(360deg)}}
+/* Desativado sempre explica: a faixa fica logo abaixo do botão. */
+.porque{display:inline-block;font-size:var(--t0);color:var(--aviso);background:var(--aviso-fundo);border-radius:var(--raio-mini);padding:2px 6px;max-width:170px;line-height:1.3}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:active{transform:none}.giro{animation-duration:2.4s}}
+/* Celular: a peça cresce até o alvo de toque (regra 10). */
+@media (max-width:767px){.btn{height:var(--alvo-toque,var(--altura-peca))}.btn--icone{width:var(--alvo-toque,var(--altura-peca))}}

@@ -1,0 +1,13 @@
+<!-- Campo: rótulo acima, largura pelo dado, ajuda ou erro embaixo -->
+<div class="campo">
+  <label for="cep">CEP</label>
+  <div class="entrada"><input id="cep" inputmode="numeric" placeholder="00000-000" aria-invalid="true" aria-describedby="cep-erro"></div>
+  <p class="ajuda erro" id="cep-erro">CEP incompleto: digite os 8 números.</p>
+</div>
+<!-- Rádio e caixa: o input de verdade fica escondido, o .rd/.cx é o desenho -->
+<label class="escolha"><input type="checkbox" checked><span class="cx"></span> Avisar por WhatsApp</label>
+<!-- Chips: escolha curta; o marcado vai na primária -->
+<div role="radiogroup" aria-label="Dia da entrega">
+  <label class="chip"><input type="radio" name="dia" value="5"> Dia 5</label>
+  <label class="chip"><input type="radio" name="dia" value="10" checked> Dia 10</label>
+</div>

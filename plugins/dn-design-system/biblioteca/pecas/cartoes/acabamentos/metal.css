@@ -1,0 +1,10 @@
+/* Cartões · acabamento Metal (grupo Material). Só lê tokens; carregue depois do comum.css.
+   Escovado (três riscas finas, 3 a 5%, que não mexem no contraste) e uma faixa de reflexo diagonal; filete claro em cima e escuro embaixo.
+   No destaque é metal na cor primária. No passar do mouse e no foco o reflexo anda; com movimento reduzido, fica parado. */
+[data-acab-cartao="metal"] .cartao{background-color:color-mix(in srgb,var(--acab-base) calc(100% - 14% * var(--acab-k)),var(--acab-luz));border-color:color-mix(in srgb,var(--acab-luz) 30%,transparent);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--acab-luz) 45%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--acab-sombra) 25%,transparent),0 3px 8px -3px color-mix(in srgb,var(--acab-sombra) 35%,transparent)}
+[data-acab-cartao="metal"] .cartao::after{background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--acab-luz) 5%,transparent) 0 1px,transparent 1px 3px),
+  repeating-linear-gradient(90deg,color-mix(in srgb,var(--acab-sombra) 5%,transparent) 0 1px,transparent 1px 7px),
+  repeating-linear-gradient(90deg,color-mix(in srgb,var(--acab-luz) 3%,transparent) 0 2px,transparent 2px 13px),
+  linear-gradient(112deg,transparent 18%,color-mix(in srgb,var(--acab-luz) 16%,transparent) 42%,transparent 66%);background-size:auto,auto,auto,220% 100%;background-position:0 0,0 0,0 0,30% 0;background-repeat:repeat,repeat,repeat,no-repeat;opacity:var(--acab-k)}
+[data-acab-cartao="metal"] .cartao:is(:hover,:focus-within)::after{background-position:0 0,0 0,0 0,80% 0}

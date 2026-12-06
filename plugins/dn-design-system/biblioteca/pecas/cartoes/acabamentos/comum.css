@@ -1,0 +1,23 @@
+/* Cartões · acabamentos (Fatia 15) · parte comum, carregada antes do arquivo do acabamento escolhido. Só lê tokens.
+   O acabamento vale onde houver data-acab-cartao="ID" (na exportação, no <body>; na vitrine, só no palco).
+   Contrato: estilo de cartão que pinta o fundo declara --cartao-fundo junto (o acabamento parte dessa cor; sem ela, da superfície).
+   Força: --acab-k (0 a 1) de cada papel multiplica o que fica sob o texto, para o texto ficar em AA na paleta (a exportação e a
+   vitrine escrevem --acab-k-s, --acab-k-b e --acab-k-d pela conta de forcaDoAcabamento). Borda, filete, sombra e halo ficam sempre.
+   Luz e sombra vêm do tema: --acab-luz-tema e --acab-sombra-tema (escuro: texto e fundo; claro: superfície e texto; sem elas, claro).
+   O acabamento mora no ::after (camada atrás do conteúdo, z-index -1 dentro do isolation), nas sombras, na cor do fundo e na borda:
+   não toca no background-image (é da textura) nem no ::before (aspas do depoimento). Movimento só no passar do mouse e no foco. */
+[data-acab-cartao]{--acab-luz:var(--acab-luz-tema,var(--superficie));--acab-sombra:var(--acab-sombra-tema,var(--texto))}
+[data-acab-cartao] .cartao{--acab-base:var(--cartao-fundo,var(--superficie));--acab-cor:var(--primaria);position:relative;isolation:isolate;--acab-k:var(--acab-k-s,1);
+  --acab-ruido:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+[data-acab-cartao] .cartao--bloco{--acab-base:var(--cartao-fundo,var(--secundaria));--acab-cor:var(--acab-luz);--acab-k:var(--acab-k-b,1)}
+[data-acab-cartao] .cartao--destaque{--acab-base:var(--cartao-fundo,var(--primaria));--acab-cor:var(--acab-luz);--acab-k:var(--acab-k-d,1)}
+[data-acab-cartao] .cartao::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1}
+[data-acab-cartao] .cartao,[data-acab-cartao] .cartao::after{transition:box-shadow var(--dur-media) var(--curva-chega),background-position var(--dur-lenta) var(--curva-chega),--acab-ang var(--dur-lenta) var(--curva-chega)}
+@property --acab-ang{syntax:"<angle>";inherits:true;initial-value:200deg}
+/* Estados vencem o material: o arquivo do acabamento vem depois com a mesma força (0,2,0), então escolhido, passar o mouse na escolha
+   e as regras de acesso abaixo dobram a classe .cartao para não serem apagados por ele. */
+[data-acab-cartao] .cartao.is-sel{border-color:var(--primaria);box-shadow:0 0 0 1px var(--primaria)}
+[data-acab-cartao] .cartao.cartao--escolha:is(:hover,.is-hover):not(:has(input:checked),.is-sel){border-color:var(--borda-forte)}
+@media (prefers-reduced-transparency:reduce){[data-acab-cartao] .cartao.cartao{-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-reduced-motion:reduce){[data-acab-cartao] .cartao,[data-acab-cartao] .cartao::after{transition:none}}
+@media (forced-colors:active){[data-acab-cartao] .cartao::after{display:none}[data-acab-cartao] .cartao.cartao{box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}}

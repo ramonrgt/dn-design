@@ -1,0 +1,15 @@
+/* Botões · estilo Contorno (estende: base). Só lê tokens: a cor continua a do design system e o canto vem da camada Forma.
+   Primário vazado com borda grossa na cor de destaque, que enche ao passar o mouse. Secundário é texto sublinhado na cor de destaque.
+   Tipos e estados: os mesmos da base (6 tipos × normal, passar o mouse, foco, pressionado, carregando, desativado com o porquê). */
+.btn{border-width:2px}
+.btn--primario{background:transparent;color:var(--texto);border-color:var(--primaria)}
+.btn--primario:hover,.btn--primario.is-hover{background:var(--primaria);color:var(--sobre-primaria)}
+.btn--secundario{background:transparent;color:var(--texto);border-color:transparent;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;text-decoration-color:var(--primaria)}
+.btn--secundario:hover,.btn--secundario.is-hover{background:var(--superficie-2)}
+.btn--perigo{background:transparent;color:var(--perigo);border-color:var(--perigo)}
+.btn--perigo:hover,.btn--perigo.is-hover{background:var(--perigo);color:var(--sobre-perigo)}
+/* No cartão de destaque o fundo já é a primária: o contorno e o passar do mouse usam a cor "sobre" dela. */
+.cartao--destaque .btn--primario{border-color:var(--sobre-primaria);color:var(--sobre-primaria)}
+.cartao--destaque .btn--primario:not([disabled],[aria-disabled="true"]):is(:hover,.is-hover){background:var(--sobre-primaria);color:var(--primaria)}
+.btn[disabled],.btn[aria-disabled="true"]{background:transparent;color:var(--texto-3);border-color:var(--borda);text-decoration:none}
+.btn--fantasma[disabled],.btn--fantasma[aria-disabled="true"]{border-color:transparent}

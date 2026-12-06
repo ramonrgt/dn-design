@@ -1,0 +1,10 @@
+/* Cartões · estilo Número grande (estende: base). Só lê tokens: a cor continua a do design system e o canto vem da camada Forma.
+   Origem: DN Design System · Fatia 11 · licença do plugin
+   O número (.kpi) é o herói: bem maior, colado no alto, e uma barra grossa na primária no lado esquerdo marca o cartão.
+   O número fica na cor do texto (contraste já medido); a primária só entra na barra, que é enfeite.
+   Estados: os da base (escolha com passar o mouse, escolhido, foco visível, desativado; carregando e vazio). */
+.cartao{border-left:6px solid var(--primaria);gap:var(--e2)}
+.cartao .kpi{font-size:calc(var(--t6) * 1.6);letter-spacing:-.05em;line-height:.95;order:-1}
+.cartao .kpi small{font-size:var(--t4)}
+.cartao--bloco,.cartao--destaque{border-left-color:var(--texto)}
+.cartao--escolha:has(input:checked){border-left-color:var(--primaria)}

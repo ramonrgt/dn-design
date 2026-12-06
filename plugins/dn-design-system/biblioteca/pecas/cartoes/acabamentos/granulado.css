@@ -1,0 +1,4 @@
+/* Cartões · acabamento Granulado (grupo Cor). Só lê tokens; carregue depois do comum.css.
+   Um degradê da cor do canto de cima, feito só de grão (o grão vem da máscara de ruído). Parado. */
+[data-acab-cartao="granulado"] .cartao{background-color:var(--acab-base)}
+[data-acab-cartao="granulado"] .cartao::after{background:radial-gradient(130% 90% at 0 0,color-mix(in srgb,var(--acab-cor) 55%,transparent),transparent 70%);-webkit-mask:var(--acab-ruido);mask:var(--acab-ruido);opacity:calc(.55 * var(--acab-k))}

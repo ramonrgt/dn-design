@@ -1,0 +1,6 @@
+{ "nome": "Índigo", "descricao": "Claro e neutro, com primária índigo", "tema": "claro",
+  "tokens": { "fundo": "#F6F5F2", "superficie": "#FFFFFF", "superficie-2": "#EFEEEA", "borda": "#DEDCD5", "borda-forte": "#B9B6AC",
+    "texto": "#1E1E1C", "texto-2": "#5C5B56", "texto-3": "#6D6B65",
+    "primaria": "#4B44C8", "primaria-forte": "#3A34A3", "primaria-suave": "#ECEBFC", "sobre-primaria": "#FFFFFF",
+    "perigo": "#C2362F", "sobre-perigo": "#FFFFFF", "perigo-fundo": "#FBEAE8", "aviso": "#8A5A00", "sobre-aviso": "#FFFFFF", "aviso-fundo": "#FFF4D6", "sucesso": "#1F7A4D", "sobre-sucesso": "#FFFFFF", "info": "#1B5E9E", "info-fundo": "#E1EEFA",
+    "secundaria": "#262A4F", "sobre-secundaria": "#FFFFFF", "secundaria-suave": "#E7E8F1" } }

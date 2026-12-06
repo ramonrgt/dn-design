@@ -1,0 +1,14 @@
+/* Avisos · estilo Pílula flutuante (estende: base). Só lê tokens: a cor continua a do design system.
+   Origem: DN Design System · Fatia 11 · licença do plugin
+   O alerta vira uma pílula na superfície, com sombra leve e o ícone num círculo na cor do estado; ocupa só a largura do texto.
+   Texto em mais de uma linha (celular) mantém o canto bem arredondado, sem virar círculo. O recado fica igual, mais escuro.
+   Movimento: o recado chega subindo (o da base), e com prefers-reduced-motion para como na base. */
+.alerta{width:fit-content;max-width:100%;align-items:center;padding:var(--e2) var(--e4) var(--e2) var(--e2);border:1px solid var(--borda);border-radius:28px;
+  background:var(--superficie);color:var(--texto);box-shadow:0 8px 24px color-mix(in srgb,var(--texto) 12%,transparent)}
+.alerta>svg{box-sizing:content-box;width:var(--icone-p);height:var(--icone-p);margin:0;padding:var(--e2);border-radius:50%;background:var(--superficie-2);color:var(--texto)}
+.alerta--info,.alerta--sucesso,.alerta--aviso,.alerta--erro{background:var(--superficie);color:var(--texto);border-color:var(--borda)}
+.alerta--info>svg{background:var(--info,var(--secundaria));color:var(--fundo)}
+.alerta--sucesso>svg{background:var(--sucesso);color:var(--sobre-sucesso,var(--sobre-perigo))}
+.alerta--aviso>svg{background:var(--aviso);color:var(--sobre-aviso,var(--sobre-perigo))}
+.alerta--erro>svg{background:var(--perigo);color:var(--sobre-perigo)}
+.recado{border-radius:28px}

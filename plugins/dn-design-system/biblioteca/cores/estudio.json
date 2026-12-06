@@ -1,0 +1,6 @@
+{ "nome": "Estúdio", "descricao": "Grafite escuro com destaque lime, da identidade do Estúdio de Motion", "tema": "escuro",
+  "tokens": { "fundo": "#101317", "superficie": "#171B21", "superficie-2": "#1F242C", "borda": "#2A303B", "borda-forte": "#3C4453",
+    "texto": "#ECEEF2", "texto-2": "#A3AAB6", "texto-3": "#848B9A",
+    "primaria": "#B7F34A", "primaria-forte": "#C9F76E", "primaria-suave": "rgba(183,243,74,.13)", "sobre-primaria": "#0B0D12",
+    "perigo": "#FF6B5E", "sobre-perigo": "#0B0D12", "perigo-fundo": "rgba(255,107,94,.14)", "aviso": "#F5C451", "sobre-aviso": "#0B0D12", "aviso-fundo": "rgba(245,196,81,.13)", "sucesso": "#7EE0A1", "sobre-sucesso": "#0B0D12", "info": "#7CB7FF", "info-fundo": "rgba(124,183,255,.13)",
+    "secundaria": "#3A4A5E", "sobre-secundaria": "#ECEEF2", "secundaria-suave": "rgba(120,150,190,.12)" } }

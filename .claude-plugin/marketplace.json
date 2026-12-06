@@ -1,0 +1,8 @@
+{
+  "name": "dn-design",
+  "description": "Fábrica de design systems do Ramon",
+  "owner": { "name": "Ramon" },
+  "plugins": [
+    { "name": "dn-design-system", "source": "./plugins/dn-design-system", "description": "DN Design System: biblioteca-base (regras, peças, 54 ícones Lucide, tokens de movimento e as 61 animações do Estúdio), agentes de design, o comando /ds-novo (cria design system a partir de referências, com proporção de cor), o /ds-trocar (troca e mescla peças e camadas mantendo as cores, com versão nova), o /ds-estilo (estilo novo na biblioteca), o /ds-proporcao (proporção de cor) e o /ds-exportar (skill autossuficiente, com o script que mede a tela)" }
+  ]
+}
