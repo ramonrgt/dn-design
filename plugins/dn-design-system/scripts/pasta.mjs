@@ -15,9 +15,11 @@
 // Quem já usava (tem design system seu ou vitrine publicada) não recebe: a data é gravada calada. config.json ilegível
 // nunca é regravado aqui (avisa no stderr), e uma falha ao gravar só avisa: as boas-vindas nunca param um comando.
 // Os comandos da pessoa (e o agente designer-ds) rodam este script antes de começar e mostram o bloco, se vier.
+// Versão nova (versao.mjs, no máximo uma conferência por dia): o campo versaoNova traz o aviso com o passo de atualizar.
 import { parseArgs } from 'node:util';
 import { join } from 'node:path';
 import { existsSync, readFileSync } from 'node:fs';
+import { avisoDeVersaoNova } from './versao.mjs';
 import { PESSOAL, DS_PESSOAL, BIB_PESSOAL, REFERENCIAS, VITRINE_PESSOAL, CONFIG, carregarDs, garantirPessoal, lerConfig, gravarConfig, listarDs, problemasDoNome } from './lib.mjs';
 
 const sair = (msg, cod = 1) => { console.error(msg); process.exit(cod); };
@@ -81,10 +83,11 @@ else if (!cfgIlegivel && !cfgAntes?.boasVindasEm) {
 const info = {
   pasta: PESSOAL, designSystems: DS_PESSOAL, biblioteca: BIB_PESSOAL, referencias: REFERENCIAS,
   vitrine: join(VITRINE_PESSOAL, 'index.html'), config: CONFIG, linkVitrine: lerConfig().vitrine || null,
-  boasVindas, seus, exemplos, escondidos: exemplos.filter((n) => seus.includes(n)),
+  boasVindas, versaoNova: await avisoDeVersaoNova(), seus, exemplos, escondidos: exemplos.filter((n) => seus.includes(n)),
 };
 if (args.json) { console.log(JSON.stringify(info, null, 2)); process.exit(0); }
 if (boasVindas) console.log(`${boasVindas}\n`);
+if (info.versaoNova) console.log(`${info.versaoNova}\n`);
 console.log(`Pasta pessoal: ${PESSOAL}${process.env.DN_DS_PASTA ? ' (pela variável DN_DS_PASTA)' : ''}`);
 console.log(`- design systems: ${DS_PESSOAL}`);
 console.log(`- suas variantes: ${BIB_PESSOAL}`);

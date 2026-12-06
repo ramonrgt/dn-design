@@ -34,7 +34,7 @@ Depois rode `/reload-plugins` (ou feche e abra o Claude Code).
 
 ## Receber as atualizações sozinho
 
-Ligue uma vez: `/plugin` → aba **Marketplaces** → `dn-design` → ligar a atualização automática. Daí em diante o Claude Code confere ao abrir e traz a versão nova.
+Ligue uma vez: `/plugin` → aba **Marketplaces** → `dn-design` → ligar a atualização automática. Daí em diante o Claude Code confere ao abrir e traz a versão nova. Sem ligar, o `/ds-vitrine` avisa quando sair versão nova (confere uma vez por dia) e diz o que fazer.
 
 Para atualizar à mão: `/plugin` → aba **Installed** → **Update now**, ou:
 
